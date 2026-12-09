@@ -107,6 +107,7 @@ const collisionCooldown = 80; // Cooldown in milliseconds
 
 // Use Web Audio API for better performance
 const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+const soundAssetBase = document.currentScript.src;
 const blackKeySamples = [
     "Sounds/Note_Cis.mp3",
     "Sounds/Note_Dis.mp3",
@@ -123,7 +124,7 @@ async function preloadAudio(samplePath) {
     console.log(`📥 Preloading: ${samplePath}`);
 
     try {
-        const response = await fetch(samplePath);
+        const response = await fetch(new URL(samplePath, soundAssetBase));
         const arrayBuffer = await response.arrayBuffer();
         audioBuffers[samplePath] = await audioContext.decodeAudioData(arrayBuffer);
         console.log(`✅ Preloaded: ${samplePath}`);
