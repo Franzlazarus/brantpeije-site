@@ -287,3 +287,29 @@ input:checked + .slider {
 input:checked + .slider:before {
     transform: translateX(14px);
 }
+
+.language-switcher {
+    display: flex;
+    justify-content: flex-end;
+    padding-inline: 8px;
+}
+
+.language-switcher a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 12px;
+    border: 1px solid currentColor;
+    color: black;
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.language-switcher a:hover {
+    text-decoration: underline;
+}
+
+.language-switcher a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
