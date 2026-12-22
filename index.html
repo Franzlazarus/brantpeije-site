@@ -1,130 +1,1060 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="nl">
 <head>
-<!-- Larger favicon for better visibility -->
-<link rel="icon" type="image/png" sizes="512x512" href="favicon_io/android-chrome-512x512.png">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon_io/android-chrome-192x192.png">
-<link rel="icon" type="image/x-icon" href="favicon_io/favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brant Peije Teunis</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Load Matter.js first -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
-    <link rel="alternate" hreflang="en" href="en/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brant Peije Teunis</title>
+  <link rel="icon" href="favicon_io/favicon.ico">
+  <link rel="apple-touch-icon" href="favicon_io/apple-touch-icon.png">
+  <link rel="alternate" hreflang="en" href="en/index.html">
+  <link rel="stylesheet" href="style.css?v=social">
+  <script src="keuzes.js"></script>
+  <link rel="stylesheet" href="records.css?v=songs-flux">
+  <script defer src="media/after-lines.js"></script>
+  <script defer src="after.js"></script>
+  <script defer src="script.js"></script>
+  <script defer src="horns.js"></script>
+  <script defer src="records.js"></script>
+  <script defer src="carillon.js"></script>
+  <noscript><style>.view[hidden]:target{display:block!important}body:has(.view[hidden]:target) #works,.listen,.wave,.duration{display:none!important}.recording audio{display:block;max-width:100%}.recording{display:block}</style></noscript>
 </head>
-<body>
-    <div class="language-switcher">
-        <a href="en/" lang="en" hreflang="en">English</a>
+<body class="home">
+  <header class="directory">
+    <div class="identity">
+      <a class="eye" href="#works" aria-label="Overzicht"><img class="" src="images/BPLogo_transparant.png" alt="Brant Peije Teunis"></a>
+      <a class="name" href="#works">Brant Peije Teunis</a>
+      <p>Componist, performer en dj<span class="divider"> | </span><span class="location">Amsterdam</span></p>
     </div>
-    <div style="text-align: center;">
-        <a href="index.html" style="display: block;">
-            <img id="home-logo" src="images/BPLogo_transparant.png" alt="Brant Peije Teunis Logo">
-        </a>
-        <div style="font-size: 0.75em; margin-top: -40px; color: black;">
-            Double <span style="font-size: 1.1em;">↑</span> Click
-        </div>
-        <div id="sound-toggle-container">
-            <button id="soundSwitch" class="flick-switch">Sound</button>
-        </div>
-        
-    </div>
-    <h1>Brant Peije Teunis</h1>
-    <p>Componist, performer en dj | Amsterdam</p>
-
-    <nav>
-        <ul>
-            <li><a href="scores.html">Scores en PDF's</a></li>
-            <li><a href="Ideas.html">Ideas</a></li>
-            <li><a href="#shows">Optredens</a></li>
-            <li><a href="https://tallgrass.band" target="_blank">Tall Grass</a></li>
-        </ul>
+    <nav aria-label="Navigatie">
+      <a href="#works">Projecten & Werken</a>
+      <a href="#releases">Releases</a>
+      <a href="#shows">Optredens</a>
+      <a href="scores.html">Bladmuziek</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <!-- <button id="shockwaveBtn" style="z-index:999999;">Clear</button> -->
+    <a class="language" lang="en" hreflang="en" href="en/index.html">English</a>
+  </header>
+  <main>
+    <section class="view" id="works" aria-label="Projecten & Werken">
+      <div class="collection">
+        <a class="plate pin-carillon" data-project="carillon" href="#carillon">
+          <span class="proof"><img class="primary" src="media/belgenmonument.jpg" alt=""><img class="secondary" src="media/carillon.svg" alt="" loading="lazy"></span>
+          <span class="legend"><span>Compositie voor carillon</span><small>2024</small></span>
+        </a>
+        <a class="plate pin-songs" data-project="songs" href="#songs">
+          <span class="proof"><img class="primary" src="media/cinetol.webp" alt=""><img class="secondary" src="media/im-tired-portrait.webp" alt="" loading="lazy"></span>
+          <span class="legend"><span>Liedjes</span><small>2025–2026</small></span>
+        </a>
+        <a class="plate pin-electronic" data-project="electronic" href="#electronic">
+          <span class="proof"><img class="primary" src="media/artgod.jpg" alt=""><img class="secondary" src="media/axid.jpg" alt="" loading="lazy"></span>
+          <span class="legend"><span>ART GOD / AXID_FAC</span><small>2026</small></span>
+        </a>
+        <a class="plate pin-dj" data-project="dj" href="#dj">
+          <span class="proof"><img class="primary" src="media/holbein.webp" alt=""><img class="secondary" src="media/dj-mixer.webp" alt="" loading="lazy"></span>
+          <span class="legend"><span>DJ</span><small></small></span>
+        </a>
+        <a class="plate pin-nymphs" data-project="nymphs" href="#nymphs">
+          <span class="proof"><img class="primary" src="media/nymphs8.webp" alt=""><img class="secondary" src="media/nymphs2.webp" alt="" loading="lazy"></span>
+          <span class="legend"><span>Nymphs</span><small>2022</small></span>
+        </a>
+        <a class="plate pin-dub" data-project="dub" href="#dub">
+          <span class="proof"><img class="primary" src="media/dub-studio.webp" alt=""><img class="secondary" src="media/dub-modular.webp" alt="" loading="lazy"></span>
+          <span class="legend"><span>Dub</span><small>2026</small></span>
+        </a>
+        <a class="plate pin-after" data-project="after" href="#after">
+          <span class="proof"><img class="primary" src="media/after.svg" alt=""><span class="secondary playbill" aria-hidden="true"><span><time datetime="2023-05-20">20.05.2023</time><i>Alkmaar</i></span><span><time datetime="2023-05-31">31.05.2023</time><i>Delft</i></span><span><time datetime="2023-06-10">10.06.2023</time><i>Delft</i></span><span><time datetime="2023-06-11">11.06.2023</time><i>Delft</i></span><span><time datetime="2023-07-15">15.07.2023</time><i>Amsterdam</i></span><span><time datetime="2023-07-25">25.07–05.08.2023</time><i>Amsterdam</i></span><span><time datetime="2024-01-16">16.01.2024</time><i>Utrecht</i></span><span><time datetime="2024-01-29">29–30.01.2024</time><i>Arnhem</i></span><span><time datetime="2024-02-24">24.02.2024</time><i>Heerlen</i></span><span><time datetime="2024-08-29">29.08.2024</time><i>Seoul</i></span></span></span>
+          <span class="legend"><span>After All</span><small>2023</small></span>
+        </a>
+        <a class="plate pin-choir" data-project="choir" href="#choir">
+          <span class="proof"><img class="primary" src="images/choir.webp" alt=""><img class="secondary" src="media/kerk2.webp" alt="" loading="lazy"></span>
+          <span class="legend"><span>Muziek voor Koor, Orgel en Saxofoon</span><small>2024</small></span>
+        </a>
+        <a class="plate pin-winter" data-project="winter" href="#winter">
+          <span class="proof"><img class="primary" src="media/winter0.webp" alt=""><img class="secondary" src="media/winter2.webp" alt="" loading="lazy"></span>
+          <span class="legend"><span>Niemand is een eiland</span><small>2024</small></span>
+        </a>
+        <a class="plate pin-kirac" data-project="kirac" href="#kirac">
+          <span class="proof"><img class="primary" src="media/kirac.jpg" alt=""><img class="secondary" src="media/sinking-sun.webp" alt="" loading="lazy"></span>
+          <span class="legend"><span>Under a Sinking Sun</span><small>2023</small></span>
+        </a>
+        <a class="plate pin-grass" data-project="grass" href="#grass">
+          <span class="proof"><img class="primary" src="images/wolvenplein-10.webp" alt=""><span class="secondary playbill" aria-hidden="true"><span><time datetime="2026-11-20">20.11.2026</time><i>Papaverhoek</i></span><span><time datetime="2026-05-13">13.05.2026</time><i>Maloe Melo</i></span><span><time datetime="2026-03-14">14.03.2026</time><i>Stukafest</i></span><span><time datetime="2026-02-12">12.02.2026</time><i>Cinetol</i></span><span><time datetime="2025-03-07">07.03.2025</time><i>De Richel</i></span><span><time datetime="2025-02-28">28.02.2025</time><i>De Flux</i></span><span><time datetime="2025-02-27">27.02.2025</time><i>Skek</i></span></span></span>
+          <span class="legend"><span>Tall Grass</span><small></small></span>
+        </a>
+        <a class="plate pin-eye" data-project="eye" href="#eye">
+          <span class="proof"><img class="primary" src="media/eye4.webp" alt=""><img class="secondary" src="media/eye1.webp" alt="" loading="lazy"></span>
+          <span class="legend"><span>HKU meets EYE</span><small>2022</small></span>
+        </a>
+      </div>
+    </section>
+    <article id="carillon" class="view world" hidden>
+      <nav class="within" aria-label="Projecten & Werken">
+        <a href="#works"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg>Projecten & Werken</a>
+        <a class="language" lang="en" hreflang="en" href="en/index.html#carillon">English</a>
+        <a class="prev" href="#eye" aria-label="HKU meets EYE" title="HKU meets EYE"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg></a>
+        <a href="#songs" aria-label="Liedjes" title="Liedjes"><svg viewBox="0 0 24 24" class="ico next" aria-hidden="true"><path d="M3 12H21M14 5L21 12L14 19"/></svg></a>
+      </nav>
+      <div class="stage">
+        <h1>Compositie voor carillon</h1>
+        <div class="recording">
+          <audio controls preload="none" src="media/improvisatie.mp3"></audio>
+          <button type="button" class="listen" aria-label="Speel Compositie voor carillon" aria-pressed="false"><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg><span class="piece screen-only">Compositie voor carillon</span></button>
+          <div class="wave"><input aria-label="Positie in Compositie voor carillon" type="range" min="0" max="100" step=".1" value="0"></div>
+          <span class="duration">2:13</span>
+        </div>
+        <div class="instrument" role="group" aria-label="Carillon" aria-describedby="carillon-caption">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 878" width="1000" height="878" class="foundry" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" role="group">
+<style>
+.foundry { color:var(--tone,var(--text,#2a180f)); --air:var(--ground,var(--paper,#c99560)); --ring:var(--strike,#024335) }
+.foundry .metal { fill:var(--air) }
+.foundry .sound { fill:var(--ring); stroke:var(--ring); opacity:0 }
+.foundry .echo { stroke:var(--ring); stroke-width:1.9; opacity:0 }
+</style>
+<defs>
+ <path id="bell-skirt" d="M-98 157 Q-100 153 -96 151 C-68 130 -64 99 -59 66 Q-58 57 -55 54 Q-57 50 -53 49 C-47 40 -27 37 0 37 C27 37 47 40 53 49 Q57 50 55 54 Q58 57 59 66 C64 99 68 130 96 151 Q100 153 98 157 C97 182 -97 182 -98 157Z"/>
+ <path id="bell-vibration" d="M-55 54 Q-58 57 -59 66 C-64 99 -68 130 -96 151 Q-100 153 -98 157 C-97 182 97 182 98 157 Q100 153 96 151 C68 130 64 99 59 66 Q58 57 55 54"/>
+ <g id="crown" class="metal">
+  <path d="M-22 0 V22 M-12 0 V28 M12 0 V28 M22 0 V22 M-33 36 Q-34 16 -22 16 Q-9 16 -9 36 H9 Q9 16 22 16 Q34 16 33 36 M-27 36 Q-28 22 -22 22 Q-16 22 -16 36 M16 36 Q16 22 22 22 Q28 22 27 36 M-5 0 H5 V35 H-5Z"/>
+  <path d="M-38 40 V36 Q0 27 38 36 V40 M-30 20 L-17 20 M17 20 L30 20"/>
+  <path fill="currentColor" d="M-26 -5 H-18 V0 H-26Z M18 -5 H26 V0 H18Z M-6 -5 H6 V0 H-6Z"/>
+ </g>
+ <g id="turnings">
+  <path d="M-98 157 C-96 132 96 132 98 157 M-92 148 C-74 128 74 128 92 148 M-81 136 C-55 121 55 121 81 136 M-78 131 C-53 117 53 117 78 131 M-65 99 Q0 87 65 99 M-60 70 Q0 56 60 70 M-59 64 Q0 50 59 64 M-55 54 Q0 40 55 54 M-53 49 Q0 35 53 49"/>
+  <path stroke-width="1" d="M-74 124 C-44 111 44 111 74 124 M-68 111 C-29 102 29 102 68 111 M-60 73 Q0 59 60 73 M-58 58 Q0 44 58 58"/>
+ </g>
+ <g id="chasing" stroke-width="1.05">
+  <path d="M-55 78 Q0 67 55 78 M-58 91 Q0 80 58 91 M-56 81 Q0 70 56 81 M-58 88 Q0 77 58 88"/>
+  <path d="
+M-54.69 80.52l0.76 3l-0.76 3l-0.76 -3Z
+M-51.85 79.96l1.12 3l-1.12 3l-1.12 -3Z
+M-47.95 79.25l1.46 3l-1.46 3l-1.46 -3Z
+M-43.08 78.43l1.77 3l-1.77 3l-1.77 -3Z
+M-37.33 77.57l2.04 3l-2.04 3l-2.04 -3Z
+M-30.82 76.75l2.27 3l-2.27 3l-2.27 -3Z
+M-23.68 76.04l2.46 3l-2.46 3l-2.46 -3Z
+M-16.06 75.48l2.59 3l-2.59 3l-2.59 -3Z
+M-8.11 75.12l2.67 3l-2.67 3l-2.67 -3Z
+M0 75l2.7 3l-2.7 3l-2.7 -3Z
+M8.11 75.12l2.67 3l-2.67 3l-2.67 -3Z
+M16.06 75.48l2.59 3l-2.59 3l-2.59 -3Z
+M23.68 76.04l2.46 3l-2.46 3l-2.46 -3Z
+M30.82 76.75l2.27 3l-2.27 3l-2.27 -3Z
+M37.33 77.57l2.04 3l-2.04 3l-2.04 -3Z
+M43.08 78.43l1.77 3l-1.77 3l-1.77 -3Z
+M47.95 79.25l1.46 3l-1.46 3l-1.46 -3Z
+M51.85 79.96l1.12 3l-1.12 3l-1.12 -3Z
+M54.69 80.52l0.76 3l-0.76 3l-0.76 -3Z
+"/>
+  <path d="M-55 68 Q-60 116 -80 139 M-51 68 Q-55 112 -74 137 M-46 68 Q-49 113 -66 135 M-41 68 Q-43 113 -58 133 M-36 68 Q-38 113 -50 132 M55 68 Q60 116 80 139 M51 68 Q55 112 74 137"/>
+ </g>
+ <g id="bell-mouth">
+  <ellipse rx="87" ry="12.7" cy="157" fill="currentColor"/>
+  <path d="M-76 160 C-54 143 54 143 76 160" stroke="var(--air)" stroke-width="1.3"/>
+ </g>
+ <g id="clapper" fill="currentColor">
+  <path d="M-2.3 144 H2.3 L3 167 C3 170 10 171 10 178 Q10 184 4 187 L5.3 194 Q0 196 -5.3 194 L-4 187 Q-10 184 -10 178 C-10 171 -3 170 -3 167Z"/>
+  <path d="M-5 179 Q-5 175 -2 174" stroke-width="1.4" stroke="var(--air)"/>
+ </g>
+ <g id="bearing" class="metal">
+  <path d="M-7 0V-21H7V0Z"/>
+  <circle cy="-11" r="3" fill="currentColor"/>
+  <path d="M-10 -21H10 M-10 0H10 M-7 -16H7 M-7 -5H7"/>
+ </g>
+ <g id="finial" class="metal">
+  <path d="M-5 0V-29H5V0 M-7 -29H7 M-8 -7H8 M-8 0H8"/>
+  <circle r="4.3" cy="-35"/>
+ </g>
+</defs>
+<g stroke-width="1.6">
+<path d="M46 32v810 M41 32v810"/>
+<use href="#finial" x="46" y="40"/>
+<path d="M954 32v810 M959 32v810"/>
+<use href="#finial" x="954" y="40"/>
+<path class="metal" d="M24 26H976V37H24Z M24 29H976 M24 33H976"/>
+<use href="#bearing" x="46" y="42"/>
+<use href="#bearing" x="954" y="42"/>
+<path d="M65.0 13V84.14q0 11 8 12L127.14 116.28 M70.0 19v65.14l9 14 M65.0 19H127.14V26"/>
+<circle cx="65.0" cy="19" r="3.3" class="metal"/>
+<path d="M60.0 63.14h10 M60.0 67.14h10 M60.0 84.14h10"/>
+<path d="M189.29 13V87.11q0 11 8 12L251.43 119.9 M194.29 19v68.11l9 14 M189.29 19H251.43V26"/>
+<circle cx="189.29" cy="19" r="3.3" class="metal"/>
+<path d="M184.29 66.11h10 M184.29 70.11h10 M184.29 87.11h10"/>
+<path d="M313.57 13V89.95q0 11 8 12L375.71 123.35 M318.57 19v70.95l9 14 M313.57 19H375.71V26"/>
+<circle cx="313.57" cy="19" r="3.3" class="metal"/>
+<path d="M308.57 68.95h10 M308.57 72.95h10 M308.57 89.95h10"/>
+<path d="M437.86 13V92.92q0 11 8 12L500.0 126.96 M442.86 19v73.92l9 14 M437.86 19H500.0V26"/>
+<circle cx="437.86" cy="19" r="3.3" class="metal"/>
+<path d="M432.86 71.92h10 M432.86 75.92h10 M432.86 92.92h10"/>
+<path d="M686.43 13V89.95q0 11 -8 12L624.29 123.35 M681.43 19v70.95l-9 14 M686.43 19H624.29V26"/>
+<circle cx="686.43" cy="19" r="3.3" class="metal"/>
+<path d="M681.43 68.95h10 M681.43 72.95h10 M681.43 89.95h10"/>
+<path d="M810.71 13V87.11q0 11 -8 12L748.57 119.9 M805.71 19v68.11l-9 14 M810.71 19H748.57V26"/>
+<circle cx="810.71" cy="19" r="3.3" class="metal"/>
+<path d="M805.71 66.11h10 M805.71 70.11h10 M805.71 87.11h10"/>
+<path d="M935.0 13V84.14q0 11 -8 12L872.86 116.28 M930.0 19v65.14l-9 14 M935.0 19H872.86V26"/>
+<circle cx="935.0" cy="19" r="3.3" class="metal"/>
+<path d="M930.0 63.14h10 M930.0 67.14h10 M930.0 84.14h10"/>
+<path d="M46 166l-10 -13v-34 M46 180l-10 13v34"/>
+<path d="M954 166l10 -13v-34 M954 180l10 13v34"/>
+<path class="metal" d="M24 168H976V179H24Z M24 171H976 M24 175H976"/>
+<use href="#bearing" x="46" y="184"/>
+<use href="#bearing" x="954" y="184"/>
+<path d="M65.0 155V240.98000000000002q0 11 8 12L137.5 276.34 M70.0 161v79.98l9 14 M65.0 161H137.5V168"/>
+<circle cx="65.0" cy="161" r="3.3" class="metal"/>
+<path d="M60.0 219.98000000000002h10 M60.0 223.98000000000002h10 M60.0 240.98000000000002h10"/>
+<path d="M210.0 155V244.59q0 11 8 12L282.5 280.74 M215.0 161v83.59l9 14 M210.0 161H282.5V168"/>
+<circle cx="210.0" cy="161" r="3.3" class="metal"/>
+<path d="M205.0 223.59h10 M205.0 227.59h10 M205.0 244.59h10"/>
+<path d="M355.0 155V248.2q0 11 8 12L427.5 285.13 M360.0 161v87.2l9 14 M355.0 161H427.5V168"/>
+<circle cx="355.0" cy="161" r="3.3" class="metal"/>
+<path d="M350.0 227.2h10 M350.0 231.2h10 M350.0 248.2h10"/>
+<path d="M645.0 155V248.2q0 11 -8 12L572.5 285.13 M640.0 161v87.2l-9 14 M645.0 161H572.5V168"/>
+<circle cx="645.0" cy="161" r="3.3" class="metal"/>
+<path d="M640.0 227.2h10 M640.0 231.2h10 M640.0 248.2h10"/>
+<path d="M790.0 155V244.59q0 11 -8 12L717.5 280.74 M785.0 161v83.59l-9 14 M790.0 161H717.5V168"/>
+<circle cx="790.0" cy="161" r="3.3" class="metal"/>
+<path d="M785.0 223.59h10 M785.0 227.59h10 M785.0 244.59h10"/>
+<path d="M935.0 155V240.98000000000002q0 11 -8 12L862.5 276.34 M930.0 161v79.98l-9 14 M935.0 161H862.5V168"/>
+<circle cx="935.0" cy="161" r="3.3" class="metal"/>
+<path d="M930.0 219.98000000000002h10 M930.0 223.98000000000002h10 M930.0 240.98000000000002h10"/>
+<path d="M46 331l-10 -13v-34 M46 345l-10 13v34"/>
+<path d="M954 331l10 -13v-34 M954 345l10 13v34"/>
+<path class="metal" d="M24 333H976V344H24Z M24 336H976 M24 340H976"/>
+<use href="#bearing" x="46" y="349"/>
+<use href="#bearing" x="954" y="349"/>
+<path d="M65.0 320V449.19q0 11 8 12L173.75 493.94 M70.0 326v123.19l9 14 M65.0 326H173.75V333"/>
+<circle cx="65.0" cy="326" r="3.3" class="metal"/>
+<path d="M60.0 428.19h10 M60.0 432.19h10 M60.0 449.19h10"/>
+<path d="M282.5 320V454.74q0 11 8 12L391.25 500.69 M287.5 326v128.74l9 14 M282.5 326H391.25V333"/>
+<circle cx="282.5" cy="326" r="3.3" class="metal"/>
+<path d="M277.5 433.74h10 M277.5 437.74h10 M277.5 454.74h10"/>
+<path d="M717.5 320V454.74q0 11 -8 12L608.75 500.69 M712.5 326v128.74l-9 14 M717.5 326H608.75V333"/>
+<circle cx="717.5" cy="326" r="3.3" class="metal"/>
+<path d="M712.5 433.74h10 M712.5 437.74h10 M712.5 454.74h10"/>
+<path d="M935.0 320V449.19q0 11 -8 12L826.25 493.94 M930.0 326v123.19l-9 14 M935.0 326H826.25V333"/>
+<circle cx="935.0" cy="326" r="3.3" class="metal"/>
+<path d="M930.0 428.19h10 M930.0 432.19h10 M930.0 449.19h10"/>
+<path d="M46 559l-10 -13v-34 M46 573l-10 13v34"/>
+<path d="M954 559l10 -13v-34 M954 573l10 13v34"/>
+<path class="metal" d="M24 561H976V572H24Z M24 564H976 M24 568H976"/>
+<use href="#bearing" x="46" y="577"/>
+<use href="#bearing" x="954" y="577"/>
+<path d="M65.0 548V722.99q0 11 8 12L210.0 777.67 M70.0 554v168.99l9 14 M65.0 554H210.0V561"/>
+<circle cx="65.0" cy="554" r="3.3" class="metal"/>
+<path d="M60.0 701.99h10 M60.0 705.99h10 M60.0 722.99h10"/>
+<path d="M355.0 548V730.6q0 11 8 12L500.0 786.93 M360.0 554v176.6l9 14 M355.0 554H500.0V561"/>
+<circle cx="355.0" cy="554" r="3.3" class="metal"/>
+<path d="M350.0 709.6h10 M350.0 713.6h10 M350.0 730.6h10"/>
+<path d="M935.0 548V722.99q0 11 -8 12L790.0 777.67 M930.0 554v168.99l-9 14 M935.0 554H790.0V561"/>
+<circle cx="935.0" cy="554" r="3.3" class="metal"/>
+<path d="M930.0 701.99h10 M930.0 705.99h10 M930.0 722.99h10"/>
+<path class="metal" d="M25 847H61V852H25Z M939 847H975V852H939Z M35 847L42 826H46L54 847Z M965 847L958 826H954L946 847Z"/>
+</g>
+<g class="bell" data-note="19" transform="translate(127.14 37) scale(0.505)" stroke-width="4.14">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.57"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="17" transform="translate(251.43 37) scale(0.528)" stroke-width="4.01">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.49"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="15" transform="translate(375.71 37) scale(0.55)" stroke-width="3.9">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.42"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="13" transform="translate(500.0 37) scale(0.573)" stroke-width="3.8">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.36"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="14" transform="translate(624.29 37) scale(0.55)" stroke-width="3.9">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.42"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="16" transform="translate(748.57 37) scale(0.528)" stroke-width="4.01">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.49"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="18" transform="translate(872.86 37) scale(0.505)" stroke-width="4.14">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.57"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="12" transform="translate(137.5 179) scale(0.62)" stroke-width="3.6">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.23"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="10" transform="translate(282.5 179) scale(0.648)" stroke-width="3.49">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.16"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="8" transform="translate(427.5 179) scale(0.676)" stroke-width="3.39">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.1"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="7" transform="translate(572.5 179) scale(0.676)" stroke-width="3.39">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.1"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="9" transform="translate(717.5 179) scale(0.648)" stroke-width="3.49">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.16"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="11" transform="translate(862.5 179) scale(0.62)" stroke-width="3.6">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.23"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="6" transform="translate(173.75 344) scale(0.955)" stroke-width="2.68">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="1.66"/>
+  <use href="#chasing"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="4" transform="translate(391.25 344) scale(0.998)" stroke-width="2.6">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="1.61"/>
+  <use href="#chasing"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="3" transform="translate(608.75 344) scale(0.998)" stroke-width="2.6">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="1.61"/>
+  <use href="#chasing"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="5" transform="translate(826.25 344) scale(0.955)" stroke-width="2.68">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="1.66"/>
+  <use href="#chasing"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="2" transform="translate(210.0 572) scale(1.31)" stroke-width="2.16">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="1.34"/>
+  <use href="#chasing"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="0" transform="translate(500.0 572) scale(1.369)" stroke-width="2.1">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="1.3"/>
+  <use href="#chasing"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="1" transform="translate(790.0 572) scale(1.31)" stroke-width="2.16">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="1.34"/>
+  <use href="#chasing"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+</svg>
+        </div>
+        <div class="bell-notes">
+          <p>Jim Startman, beiaard<br><a class="enlarge" data-set="carillon" href="media/belgenmonument.jpg">Belgenmonument, Amersfoort</a> · 2024</p>
+          <a class="external" href="https://soundcloud.com/brant-teunis/beiaard-improvisatie-1-op" target="_blank" rel="noopener">SoundCloud <svg viewBox="0 0 24 24" class="ico out" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a>
+          <span hidden id="carillon-caption">Klik of tik op een klok om hem te bespelen. Je kunt ook meespelen met de opname.</span>
+        </div>
+      </div>
+    </article>    <article id="songs" class="view world" hidden>
+      <nav class="within" aria-label="Projecten & Werken">
+        <a href="#works"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg>Projecten & Werken</a>
+        <a class="language" lang="en" hreflang="en" href="en/index.html#songs">English</a>
+        <a class="prev" href="#carillon" aria-label="Compositie voor carillon" title="Compositie voor carillon"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg></a>
+        <a href="#electronic" aria-label="ART GOD / AXID_FAC" title="ART GOD / AXID_FAC"><svg viewBox="0 0 24 24" class="ico next" aria-hidden="true"><path d="M3 12H21M14 5L21 12L14 19"/></svg></a>
+      </nav>
+      <div class="stage">
+        <div class="songbook">
+          <h1 class="screen-only">Liedjes</h1>
+          <div class="singer"><span>Brant Peije</span><span class="years">Popdemo’s</span></div>
+          <p class="mix-note">Menno Bakker mixt deze nummers voor de release in 2027.</p>
+          <ol class="album">
+            <li class="recording selected" data-track="i-once-had-a-life">
+              <audio preload="none" controls src="media/i-once-had-a-life.mp3"></audio>
+              <button class="listen" aria-pressed="false" aria-label="Afspelen I Once Had a Life">
+                <span class="side" aria-hidden="true">01</span><span class="piece">I Once Had a Life</span><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg>
+              </button>
 
-    <h2>Tall Grass</h2>
-    <p>Ik zing in Tall Grass, een punkband uit Amsterdam. Onze eerste EP <a href="https://open.spotify.com/album/5IJjWqfgiBDELtaKmY3cnq"><cite>If You’re Looking</cite></a> kwam uit op <time datetime="2026-11-20">20 november 2026</time>.</p>
+              <div class="transport">
+                <span class="elapsed">0:00</span>
+                <div class="wave"><input type="range" min="0" max="100" step="0.05" value="0" aria-label="Positie in I Once Had a Life"></div>
+                <span class="duration">3:36</span>
+              </div>
+            </li>
+            <li class="recording" data-track="im-tired">
+              <audio preload="none" controls src="media/im-tired.mp3"></audio>
+              <button class="listen" aria-pressed="false" aria-label="Afspelen I’m Tired">
+                <span class="side" aria-hidden="true">02</span><span class="piece">I’m Tired</span><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg>
+              </button>
 
-    <h2>Releases</h2>
-    <ul>
-        <li><a href="https://soundcloud.com/brant-teunis/axid_fac">AXID_FAC</a> · SoundCloud</li>
-        <li><a href="https://soundcloud.com/brant-teunis/sets/muzikale-entiteit-en-improvisatie-belgenmonument">Muzikale Entiteit en Improvisatie – Belgenmonument</a> · Twee beiaardopnamen, gespeeld door Jim Startman · SoundCloud</li>
-        <li><strong>ART GOD</strong> · Single met Mick Broer, uitgebracht op <time datetime="2026-05-11">11 mei 2026</time> · <a href="https://open.spotify.com/album/43wxF49fTHVfKyfkgj3sQS" aria-label="ART GOD op Spotify">Spotify</a> · <a href="https://soundcloud.com/brant-teunis/art-god" aria-label="ART GOD op SoundCloud">SoundCloud</a></li>
-        <li><a href="https://soundcloud.com/brant-teunis/fredrich-nietzche">Fredrich Nietzche</a> · SoundCloud</li>
-    </ul>
-    <p><a href="https://soundcloud.com/brant-teunis">Meer muziek op SoundCloud</a></p>
+              <div class="transport">
+                <span class="elapsed">0:00</span>
+                <div class="wave"><input type="range" min="0" max="100" step="0.05" value="0" aria-label="Positie in I’m Tired"></div>
+                <span class="duration">2:57</span>
+                <div class="services"><a href="https://brant.bandcamp.com/track/im-tired" target="_blank" rel="noopener">Bandcamp <span aria-hidden="true">↗</span></a></div>
+              </div>
+            </li>
+            <li class="recording" data-track="back-alive">
+              <audio preload="none" controls src="media/back-alive.mp3"></audio>
+              <button class="listen" aria-pressed="false" aria-label="Afspelen Back Alive">
+                <span class="side" aria-hidden="true">03</span><span class="piece">Back Alive</span><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg>
+              </button>
 
-    <h2>DJ</h2>
-    <p>Als dj draai ik vooral vergeten klassieke muziek.</p>
-
-    <h2 id="shows">Optredens</h2>
-    <ul>
-        <li><time datetime="2026-11-25">25 november 2026</time> · <strong>DJ-set</strong> · BookBar, Hôtel Grand Amour, Parijs. Lancering van Lara Verheijdens <a href="https://www.laraverheijden.com/collections/2027"><cite>Paris Calendar 2027</cite></a>. <a href="https://soundcloud.com/brant-teunis/lara-verheijden-paris-calendar">Beluister de set op SoundCloud</a>.</li>
-        <li><time datetime="2026-11-20">20 november 2026</time> · <strong>Tall Grass</strong> · <a href="https://www.instagram.com/tallgrass.band/reel/Df7HbxONE4I/">EP-releaseshow</a> voor <cite>If You’re Looking</cite>, Papaverhoek, Amsterdam-Noord.</li>
-        <li><time datetime="2026-10-03">3 oktober 2026</time> · <strong>DJ-set</strong> · <a href="https://kirac.com/events/fertility-and-suffering"><cite>Fertility and Suffering</cite></a> van KIRAC, Tribeca, New York. Met een vertoning van <cite>The Cosmic Wound Part One</cite>.</li>
-        <li><time datetime="2026-05-13">13 mei 2026</time> · <strong>Tall Grass</strong> · <a href="https://www.maloemelo.com/event/amsterdam-punk-night/">Amsterdam Punk Night</a> in Maloe Melo, Amsterdam. Met Common Sexuality.</li>
-        <li><time datetime="2026-03-14">14 maart 2026</time> · <strong>Tall Grass</strong> · <a href="https://stukafest.nl/cities/amsterdam/">Stukafest</a>, Prinsengracht, Amsterdam.</li>
-        <li><time datetime="2026-02-12">12 februari 2026</time> · <strong>Tall Grass</strong> · <a href="https://www.cinetol.nl/events/paperview-adaisy">Cinetol</a>, Amsterdam. Voorprogramma van Paper View en Adaisy.</li>
-        <li><time datetime="2025-07-15">15 juli 2025</time> · <a href="https://www.cinetol.nl/events/jelle-hoekstra-brant-peije-teunis-listening-party">Releaseshow in Cinetol</a>, Amsterdam. Uitverkochte double bill met Jelle Hoekstra.</li>
-        <li><time datetime="2025-03-07">7 maart 2025</time> · De Richel, Amsterdam (Tall Grass)</li>
-        <li><time datetime="2025-02-28">28 februari 2025</time> · De Flux, Zaandam (Tall Grass)</li>
-        <li><time datetime="2025-02-27">27 februari 2025</time> · Skek, Amsterdam (Tall Grass)</li>
-    </ul>
-
-    <h2>Opleiding</h2>
-    <p>HKU Muziek en Technologie (2019-2024) - Bachelor of Music, specialisatie Composition for Electronic Music</p>
-    
-    <h2>Projecten & Werken</h2>
-    <ul>
-        <li><strong>Documentair Componeren - Carillon Project (2024-heden)</strong> - Innovatieve compositiemethode voor historische instrumenten.</li>
-        <li><strong>Muziek voor Koor, Orgel en Saxofoon (2024)</strong> - Uitgevoerd door NEON Koor o.l.v. Fokko Oldenhuis.</li>
-        <li><strong>Niemand is een eiland - Winterkaravaan (2024)</strong> - Compositie voor dansvoorstelling met Winter Wieringa.</li>
-        <li><strong>After All (2023)</strong> - Compositie voor dansvoorstelling over klimaatverandering.</li>
-        <li><strong>Under a Sinking Sun - KIRAC Episode 24 (2023)</strong> - Originele soundtrack voor film.</li>
-        <li><strong>Nymphs (2022)</strong> - Muziek voor moderne dans. De voorstelling won de publieksprijs op Delft Fringe en de juryprijs op Mittelyoung.</li>
-        <li><strong>HKU meets EYE (2022)</strong> - Compositie en live uitvoering bij historisch filmmateriaal.</li>
-    </ul>
-    
-    <h2>Samenwerking met KIRAC</h2>
-    <p>Als componist ben ik onderdeel van het kunstcollectief <a href="https://www.keepingitrealartcritics.com/wordpress/about/">Keeping It Real Art Critics (KIRAC)</a>, waar ik bijdraag aan diverse artistieke projecten en films.</p>
-    
-
-    <h2>Galerij</h2>
-    <div class="gallery">
-        <figure>
-            <img src="images/BrantZingt1.png" alt="Foto 1">
-            <figcaption>Nieuwe Anita 2024</figcaption>
+              <div class="transport">
+                <span class="elapsed">0:00</span>
+                <div class="wave"><input type="range" min="0" max="100" step="0.05" value="0" aria-label="Positie in Back Alive"></div>
+                <span class="duration">3:22</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <figure class="in-concert">
+          <a class="enlarge" data-image="i-once-had-a-life" data-set="songs" href="media/cinetol.webp" aria-label="Vergroot · Brant aan de microfoon in het blauwe podiumlicht" data-credit="Cinetol · Amsterdam" data-source="https://www.cinetol.nl/events/jelle-hoekstra-brant-peije-teunis-listening-party"><img alt="Brant aan de microfoon in het blauwe podiumlicht" loading="lazy" src="media/cinetol.webp"></a>
+          <a class="enlarge" data-image="im-tired" data-set="songs" href="media/im-tired-portrait.webp" aria-label="Vergroot · Brant op het podium van De Flux, zijn haar recht omhoog in het tegenlicht"><img alt="Brant op het podium van De Flux, zijn haar recht omhoog in het tegenlicht" loading="lazy" src="media/im-tired-portrait.webp"></a>
+          <a class="enlarge" data-image="back-alive" data-set="songs" href="media/back-alive.webp" aria-label="Vergroot · Brant zingt met zijn hoofd achterover, in zwart-wit"><img alt="Brant zingt met zijn hoofd achterover, in zwart-wit" loading="lazy" src="media/back-alive.webp"></a>
+          <a class="enlarge" data-set="songs" href="media/im-tired.webp" hidden>Brant buigt weg van de microfoon voor een warm verlicht raam</a>
+          <a class="enlarge" data-set="songs" href="media/pop-duo.webp" hidden>Brant en de gitarist op het podium</a>
+          <figcaption><a href="https://www.cinetol.nl/events/jelle-hoekstra-brant-peije-teunis-listening-party" target="_blank" rel="noopener">Cinetol, Amsterdam <span aria-hidden="true">↗</span></a><time datetime="2025-07-15">15.07.2025</time></figcaption>
         </figure>
-    
+      </div>
+    </article>    <article id="electronic" class="view world" hidden>
+      <nav class="within" aria-label="Projecten & Werken">
+        <a href="#works"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg>Projecten & Werken</a>
+        <a class="language" lang="en" hreflang="en" href="en/index.html#electronic">English</a>
+        <a class="prev" href="#songs" aria-label="Liedjes" title="Liedjes"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg></a>
+        <a href="#dj" aria-label="DJ" title="DJ"><svg viewBox="0 0 24 24" class="ico next" aria-hidden="true"><path d="M3 12H21M14 5L21 12L14 19"/></svg></a>
+      </nav>
+      <div class="stage">
+        <div class="sides">
+          <h1 class="screen-only">ART GOD / AXID_FAC</h1>
+          <div class="matrix" style="text-transform:none">Ik werk aan een IDM-project dat in 2027 uitkomt.</div>
+          <ol class="album">
+            <li class="recording selected" data-track="art-god">
+              <audio preload="none" controls src="media/art-god.mp3"></audio>
+              <button class="listen" aria-pressed="false" aria-label="Afspelen ART GOD">
+                <span class="side" aria-hidden="true">A</span><span class="piece">ART GOD</span><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg>
+              </button>
+              <div class="author">Brant Teunis &amp; <a href="https://mickbroer.org/" target="_blank" rel="noopener" style="color:inherit;text-underline-offset:.15em">Mick Broer</a></div>
+              <div class="services"><a href="https://soundcloud.com/brant-teunis/art-god" target="_blank" rel="noopener">SoundCloud <span aria-hidden="true">↗</span></a> <a href="https://brant.bandcamp.com/track/art-god" target="_blank" rel="noopener">Bandcamp <span aria-hidden="true">↗</span></a> <a href="https://open.spotify.com/album/43wxF49fTHVfKyfkgj3sQS" target="_blank" rel="noopener">Spotify <span aria-hidden="true">↗</span></a></div>
+            </li>
+            <li class="recording" data-track="axid-fac">
+              <audio preload="none" controls src="media/axid-fac.mp3"></audio>
+              <button class="listen" aria-pressed="false" aria-label="Afspelen AXID_FAC">
+                <span class="side" aria-hidden="true">B</span><span class="piece">AXID_FAC</span><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg>
+              </button>
+              <div class="author">Brant Teunis</div>
+              <div class="services"><a href="https://soundcloud.com/brant-teunis/axid_fac" target="_blank" rel="noopener">SoundCloud <span aria-hidden="true">↗</span></a></div>
+            </li>
+          </ol>
+        </div>
+        <figure class="pressing">
+          <div class="grooves">
+            <canvas width="1400" height="1400" aria-hidden="true"></canvas>
+            <div class="stylus" aria-hidden="true"></div>
+            <input class="disc-seek" type="range" min="0" max="100" step="0.05" value="0" aria-label="Positie in ART GOD">
+            <a class="enlarge" data-set="sleeves" data-image="art-god" aria-label="Bekijk de hoes van ART GOD" href="media/artgod.jpg"><img alt="ART GOD" loading="lazy" src="media/artgod.jpg"></a>
+            <a class="enlarge" data-set="sleeves" data-image="axid-fac" aria-label="Bekijk de hoes van AXID_FAC" href="media/axid.jpg"><img alt="AXID_FAC" loading="lazy" src="media/axid.jpg"></a>
+          </div>
+          <figcaption class="screen-only">Een cirkelvormig spectrogram van de opname. Sleep over de groeven om door de muziek te zoeken.</figcaption>
+        </figure>
+      </div>
+    </article>    <article id="choir" class="view world" hidden>
+      <nav class="within" aria-label="Projecten & Werken">
+        <a href="#works"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg>Projecten & Werken</a>
+        <a class="language" lang="en" hreflang="en" href="en/index.html#choir">English</a>
+        <a class="prev" href="#after" aria-label="After All" title="After All"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg></a>
+        <a href="#winter" aria-label="Niemand is een eiland" title="Niemand is een eiland"><svg viewBox="0 0 24 24" class="ico next" aria-hidden="true"><path d="M3 12H21M14 5L21 12L14 19"/></svg></a>
+      </nav>
+      <div class="stage">
+        <div class="concert-info"><h1>Muziek voor Koor, Orgel en Saxofoon (2024)</h1><p class="description">- Uitgevoerd door NEON Koor o.l.v. Fokko Oldenhuis.</p><a href="scores.html#koor">Bladmuziek</a></div>
         <figure>
-            <video id="myVideo" autoplay muted loop playsinline onclick="toggleMute()">
-                <source src="images/muziek_compressed.mp4" type="video/mp4">
-                Je browser ondersteunt deze video niet.
-            </video>
-            <figcaption>
-                Klik om te Unmuten - Muziek voor Koor, Orgel & Saxofoon.<br>
+          <video id="myVideo" muted loop playsinline controls preload="none" poster="media/kerk0.webp">
+            <source src="images/muziek_compressed.mp4" type="video/mp4">Je browser ondersteunt deze video niet.
+          </video>
+          <figcaption>
+                Klik om te Unmuten - Muziek voor Koor, Orgel &amp; Saxofoon.<br>
                 Uitgevoerd door NEON Koor o.l.v. Fokko Oldenhuis.<br>
                 Koen Boeijinga speelt sopraan saxofoon.
             </figcaption>
         </figure>
+        <div class="concert-stills"><a class="enlarge " data-set="choir" aria-label="Vergroot Muziek voor Koor, Orgel en Saxofoon (2024)" href="media/kerk3.webp"><img class="" src="media/kerk3.webp" alt="Muziek voor Koor, Orgel en Saxofoon (2024)" loading="lazy"></a><a class="enlarge " data-set="choir" aria-label="Vergroot Muziek voor Koor, Orgel en Saxofoon (2024)" href="media/kerk2.webp"><img class="" src="media/kerk2.webp" alt="Muziek voor Koor, Orgel en Saxofoon (2024)" loading="lazy"></a></div>
+      </div>
+    </article>    <article id="winter" class="view world" hidden>
+      <nav class="within" aria-label="Projecten & Werken">
+        <a href="#works"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg>Projecten & Werken</a>
+        <a class="language" lang="en" hreflang="en" href="en/index.html#winter">English</a>
+        <a class="prev" href="#choir" aria-label="Muziek voor Koor, Orgel en Saxofoon" title="Muziek voor Koor, Orgel en Saxofoon"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg></a>
+        <a href="#kirac" aria-label="Under a Sinking Sun" title="Under a Sinking Sun"><svg viewBox="0 0 24 24" class="ico next" aria-hidden="true"><path d="M3 12H21M14 5L21 12L14 19"/></svg></a>
+      </nav>
+      <div class="stage">
+        <div class="winter-info"><h1>Niemand is een eiland - Winterkaravaan (2024)</h1><p class="description">- Compositie voor dansvoorstelling met Winter Wieringa.</p></div>
+        <div class="winter-frame"><a class="enlarge" data-set="winter" data-credit="Foto Keith Montgomery" data-source="https://www.amsterdamsfondsvoordekunst.nl/over-afk/meer-informatie-over-het-fonds/nieuws/55-dansfreelancers-aan-de-slag-met-stimuleringsregeling-eigentijdse-dans/" aria-label="Vergroot · Danser in een diepe achteroverbuiging tussen sculpturen in de openlucht" href="media/winter2.webp"><img src="media/winter2.webp" loading="lazy" alt="Danser in een diepe achteroverbuiging tussen sculpturen in de openlucht"></a></div>
+        <div class="recording">
+      <audio controls preload="none" src="media/winter.mp3"></audio>
+      <button class="listen" aria-label="Afspelen Niemand is een eiland" aria-pressed="false"><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg></button>
+      <span class="piece">Niemand is een eiland</span>
+      <span class="duration">1:12</span>
+      <div class="wave">
+        <svg viewBox="0 0 840 48" preserveAspectRatio="none" aria-hidden="true"><path id="line-winter" d="M0 19.0v10.1M2 15.5v17.0M4 12.4v23.2M6 14.8v18.3M8 13.6v20.9M10 12.8v22.4M12 12.0v23.9M14 9.9v28.2M16 10.9v26.1M18 7.2v33.7M20 7.4v33.3M22 7.7v32.5M24 9.3v29.4M26 8.4v31.1M28 10.0v28.1M30 9.6v28.8M32 10.6v26.8M34 12.9v22.1M36 12.0v23.9M38 11.6v24.7M40 10.6v26.8M42 9.3v29.5M44 10.7v26.5M46 12.0v23.9M48 12.4v23.3M50 12.6v22.9M52 13.4v21.2M54 11.5v24.9M56 11.5v24.9M58 10.4v27.3M60 11.0v26.1M62 10.7v26.6M64 10.2v27.6M66 9.3v29.4M68 11.6v24.8M70 13.2v21.6M72 13.6v20.7M74 14.1v19.7M76 14.7v18.6M78 13.1v21.8M80 10.4v27.2M82 8.6v30.7M84 6.4v35.1M86 3.2v41.5M88 5.7v36.7M90 5.0v38.0M92 6.6v34.8M94 7.7v32.6M96 6.8v34.5M98 7.7v32.6M100 4.7v38.6M102 6.1v35.9M104 6.4v35.1M106 8.2v31.5M108 4.4v39.2M110 5.3v37.5M112 6.9v34.3M114 6.2v35.7M116 6.5v35.0M118 8.9v30.1M120 11.1v25.8M122 8.9v30.2M124 5.6v36.9M126 9.7v28.5M128 11.8v24.4M130 11.3v25.4M132 13.6v20.7M134 14.2v19.7M136 16.4v15.2M138 16.4v15.1M140 16.5v14.9M142 17.3v13.5M144 16.8v14.3M146 17.4v13.2M148 17.4v13.2M150 17.5v12.9M152 17.3v13.4M154 17.1v13.8M156 17.1v13.8M158 16.1v15.7M160 16.9v14.3M162 15.4v17.3M164 15.2v17.6M166 16.0v15.9M168 15.5v17.1M170 16.1v15.8M172 17.0v14.1M174 15.2v17.7M176 13.6v20.7M178 14.6v18.8M180 12.6v22.8M182 9.3v29.5M184 10.5v27.1M186 12.0v24.0M188 12.9v22.2M190 14.7v18.7M192 15.8v16.4M194 15.1v17.8M196 14.6v18.8M198 14.6v18.8M200 16.4v15.2M202 16.3v15.5M204 16.1v15.9M206 16.1v15.8M208 15.1v17.8M210 16.7v14.5M212 16.6v14.9M214 16.8v14.4M216 16.6v14.9M218 16.7v14.7M220 17.5v13.0M222 17.0v14.0M224 15.6v16.7M226 16.2v15.6M228 15.4v17.2M230 15.4v17.1M232 16.0v16.1M234 16.5v15.0M236 17.2v13.5M238 16.9v14.2M240 16.4v15.1M242 16.6v14.8M244 17.6v12.9M246 15.3v17.5M248 14.3v19.4M250 15.7v16.6M252 15.9v16.1M254 14.8v18.4M256 15.3v17.4M258 14.7v18.7M260 15.5v17.1M262 15.9v16.2M264 16.6v14.8M266 17.0v14.0M268 17.6v12.9M270 16.2v15.6M272 16.2v15.6M274 15.8v16.4M276 16.4v15.3M278 14.6v18.9M280 15.2v17.7M282 14.8v18.5M284 14.1v19.8M286 14.7v18.5M288 13.6v20.8M290 13.6v20.8M292 11.3v25.4M294 12.1v23.8M296 11.7v24.6M298 11.6v24.9M300 10.3v27.5M302 10.7v26.5M304 10.5v27.0M306 10.3v27.3M308 11.4v25.1M310 13.3v21.4M312 13.4v21.2M314 14.7v18.5M316 14.4v19.2M318 14.6v18.8M320 12.5v23.1M322 11.3v25.3M324 13.4v21.2M326 13.2v21.7M328 13.3v21.4M330 13.2v21.6M332 12.2v23.6M334 12.1v23.8M336 11.2v25.5M338 13.6v20.9M340 12.9v22.2M342 11.9v24.2M344 11.1v25.8M346 11.4v25.3M348 11.0v26.0M350 13.3v21.5M352 11.8v24.5M354 11.7v24.7M356 12.4v23.2M358 12.9v22.1M360 13.2v21.7M362 12.2v23.6M364 12.6v22.8M366 10.6v26.8M368 9.0v30.1M370 10.1v27.8M372 12.6v22.8M374 11.6v24.9M376 11.2v25.6M378 10.5v26.9M380 11.8v24.5M382 8.2v31.5M384 8.6v30.9M386 9.4v29.1M388 10.6v26.8M390 8.2v31.7M392 8.8v30.5M394 5.9v36.3M396 8.4v31.2M398 8.7v30.5M400 6.9v34.2M402 6.9v34.3M404 7.1v33.9M406 9.7v28.6M408 8.2v31.5M410 5.8v36.5M412 7.7v32.7M414 8.6v30.8M416 4.9v38.3M418 3.5v41.0M420 4.4v39.2M422 2.8v42.4M424 2.9v42.3M426 2.5v42.9M428 2.5v43.0M430 1.0v46.0M432 1.0v45.9M434 1.7v44.5M436 1.7v44.5M438 2.6v42.8M440 2.9v42.2M442 2.7v42.6M444 3.9v40.2M446 1.3v45.5M448 2.3v43.5M450 4.0v40.0M452 4.3v39.4M454 4.3v39.4M456 5.5v37.0M458 5.3v37.3M460 5.4v37.1M462 4.7v38.7M464 4.5v39.0M466 4.7v38.5M468 5.4v37.3M470 7.0v33.9M472 5.8v36.4M474 5.5v37.0M476 6.3v35.3M478 4.8v38.5M480 6.3v35.4M482 6.5v35.0M484 4.9v38.2M486 5.5v37.0M488 6.0v36.1M490 5.0v37.9M492 7.5v32.9M494 7.6v32.8M496 7.2v33.5M498 8.1v31.8M500 8.8v30.3M502 9.1v29.7M504 8.3v31.4M506 9.3v29.4M508 8.0v32.1M510 6.7v34.6M512 6.6v34.9M514 5.0v38.0M516 6.2v35.6M518 5.4v37.1M520 6.2v35.6M522 4.1v39.7M524 4.3v39.4M526 5.0v37.9M528 7.1v33.8M530 5.7v36.6M532 4.3v39.4M534 3.0v42.0M536 3.1v41.8M538 7.5v32.9M540 5.4v37.2M542 4.6v38.9M544 7.1v33.9M546 9.0v30.1M548 8.1v31.7M550 7.5v32.9M552 8.1v31.8M554 5.4v37.3M556 5.0v38.1M558 7.1v33.8M560 7.3v33.4M562 6.0v36.0M564 8.2v31.6M566 6.7v34.6M568 6.6v34.7M570 8.4v31.3M572 7.6v32.7M574 8.4v31.2M576 7.6v32.8M578 8.4v31.3M580 8.5v31.1M582 8.0v32.0M584 7.6v32.8M586 7.3v33.4M588 7.6v32.9M590 7.7v32.6M592 7.7v32.6M594 7.9v32.2M596 7.3v33.4M598 8.4v31.1M600 7.4v33.2M602 8.9v30.1M604 8.5v31.1M606 7.2v33.7M608 7.1v33.9M610 6.4v35.1M612 7.8v32.3M614 8.7v30.7M616 7.8v32.4M618 7.2v33.6M620 8.2v31.5M622 11.2v25.6M624 10.1v27.7M626 9.8v28.4M628 8.2v31.6M630 9.1v29.7M632 7.4v33.2M634 7.5v32.9M636 7.9v32.2M638 9.3v29.4M640 6.6v34.8M642 6.1v35.7M644 7.0v34.0M646 7.7v32.7M648 7.2v33.5M650 7.6v32.8M652 7.2v33.7M654 7.1v33.8M656 7.5v33.0M658 7.0v34.0M660 8.1v31.7M662 9.3v29.4M664 8.8v30.4M666 10.4v27.2M668 9.9v28.1M670 9.4v29.1M672 8.5v31.0M674 9.9v28.3M676 9.6v28.8M678 7.2v33.6M680 7.8v32.5M682 8.4v31.2M684 7.1v33.8M686 6.8v34.3M688 6.4v35.1M690 7.2v33.7M692 7.0v34.0M694 8.1v31.9M696 10.9v26.3M698 9.5v29.0M700 11.3v25.4M702 8.6v30.8M704 5.5v37.0M706 9.3v29.5M708 11.4v25.2M710 8.6v30.8M712 7.3v33.5M714 8.5v31.0M716 8.0v32.0M718 7.0v34.0M720 7.7v32.6M722 7.0v34.0M724 8.5v31.0M726 7.2v33.6M728 5.6v36.9M730 4.6v38.7M732 4.5v39.1M734 7.3v33.4M736 8.9v30.3M738 9.2v29.5M740 7.8v32.3M742 8.3v31.5M744 9.5v29.0M746 8.4v31.2M748 10.0v27.9M750 12.5v22.9M752 12.1v23.8M754 13.1v21.8M756 12.7v22.6M758 12.3v23.3M760 13.2v21.6M762 11.2v25.6M764 11.8v24.5M766 13.3v21.5M768 11.8v24.4M770 13.2v21.6M772 11.8v24.5M774 10.4v27.2M776 14.1v19.8M778 12.8v22.5M780 13.8v20.3M782 12.3v23.4M784 12.4v23.2M786 12.4v23.1M788 11.4v25.1M790 12.3v23.3M792 13.7v20.6M794 10.8v26.4M796 11.7v24.6M798 12.3v23.4M800 11.2v25.6M802 13.8v20.3M804 12.5v23.0M806 14.1v19.8M808 14.5v19.1M810 13.9v20.1M812 13.6v20.9M814 13.9v20.3M816 15.8v16.3M818 16.0v15.9M820 15.3v17.3M822 15.4v17.3M824 17.6v12.9M826 16.6v14.8M828 19.0v10.0M830 19.6v8.8M832 20.0v7.9M834 20.6v6.8M836 21.5v4.9M838 22.6v2.7"/><use href="#line-winter"/></svg>
+        <input aria-label="Positie in Niemand is een eiland" type="range" min="0" max="100" step=".1" value="0">
+      </div>
     </div>
-    
-    
-    
-    
-    <h2>Contact</h2>
-    <p>Heb je een voorstel of idee voor een samenwerking? Neem gerust contact met mij op via <a href="mailto:bp.teunis@gmail.com">bp.teunis@gmail.com</a>.</p>
-    
-    <h2>Social</h2>
-    <ul>
-        <li><a href="https://www.instagram.com/brantpeije/">Instagram: @brantpeije</a></li>
-        <li><a href="https://x.com/bpbrant">Twitter: @BpBrant</a></li>
-    </ul>
-    <footer>
-        <p>&copy; 2025 Brant Peije Teunis</p>
-    </footer>
-    <script src="script.js"></script>
+        <div class="winter-strip"><a class="enlarge" data-set="winter" data-credit="Foto Moon Saris" data-source="https://www.theaterkrant.nl/nieuws/winterkaravaan-presenteert-drie-voorstellingen-over-een-wereld-die-moeite-heeft-maat-te-houden/" aria-label="Vergroot · De dansers worstelen zich door stapels afgedankte kleding" href="media/winter0.webp"><img src="media/winter0.webp" loading="lazy" alt="De dansers worstelen zich door stapels afgedankte kleding"></a><a class="enlarge" data-set="winter" data-credit="Foto Moon Saris" data-source="https://www.karavaan.nl/nieuws/theaterfestival-winterkaravaan-enthousiast-ontvangen-in-grootschermer/" aria-label="Vergroot · Drie dansers in de gymzaal van Grootschermer tussen zakken en kleding" href="media/winter1.webp"><img src="media/winter1.webp" loading="lazy" alt="Drie dansers in de gymzaal van Grootschermer tussen zakken en kleding"></a></div>
+      </div>
+    </article>
+    <article id="dub" class="view world" hidden>
+      <nav class="within" aria-label="Projecten & Werken">
+        <a href="#works"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg>Projecten & Werken</a>
+        <a class="language" lang="en" hreflang="en" href="en/index.html#dub">English</a>
+        <a class="prev" href="#nymphs" aria-label="Nymphs" title="Nymphs"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg></a>
+        <a href="#after" aria-label="After All" title="After All"><svg viewBox="0 0 24 24" class="ico next" aria-hidden="true"><path d="M3 12H21M14 5L21 12L14 19"/></svg></a>
+      </nav>
+      <div class="stage">
+        <h1>Dub</h1>
+        <figure class="dub-photo">
+          <a class="enlarge" data-set="dub" href="media/dub-studio.webp" aria-label="Vergroot · Brant van achteren gezien aan de modulaire synthesizer in de donkere studio">
+            <img src="media/dub-studio.webp" alt="Brant van achteren gezien aan de modulaire synthesizer in de donkere studio" loading="lazy" width="1920" height="1200">
+          </a>
+          <a class="enlarge" data-set="dub" href="media/dub-modular.webp" hidden>Brant draait aan een knop bovenaan de modulaire synthesizer</a>
+        </figure>
+        <div class="dub-tracks">
+          <ol class="album" aria-label="Fragmenten">
+            <li class="recording selected" data-track="i-feel-for-the-man">
+              <audio preload="none" controls src="media/dub-i-feel-for-the-man.mp3"></audio>
+              <button type="button" class="listen" aria-pressed="false" aria-label="Speel I Feel for the Man">
+                <span class="number" aria-hidden="true">01</span>
+                <span class="piece">I Feel for the Man</span><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg>
+              </button>
+              <div class="transport">
+                <span class="elapsed">0:00</span>
+                <div class="wave"><input type="range" min="0" max="100" step="0.05" value="0" aria-label="Positie in I Feel for the Man"></div>
+                <span class="duration">0:56</span>
+              </div>
+            </li>
+            <li class="recording" data-track="vlinder-dub">
+              <audio preload="none" controls src="media/dub-vlinder-dub.mp3"></audio>
+              <button type="button" class="listen" aria-pressed="false" aria-label="Speel Vlinder Dub">
+                <span class="number" aria-hidden="true">02</span>
+                <span class="piece">Vlinder Dub</span><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg>
+              </button>
+              <div class="transport">
+                <span class="elapsed">0:00</span>
+                <div class="wave"><input type="range" min="0" max="100" step="0.05" value="0" aria-label="Positie in Vlinder Dub"></div>
+                <span class="duration">0:57</span>
+              </div>
+            </li>
+            <li class="recording" data-track="space-race-dub">
+              <audio preload="none" controls src="media/dub-space-race-dub.mp3"></audio>
+              <button type="button" class="listen" aria-pressed="false" aria-label="Speel Space Race Dub">
+                <span class="number" aria-hidden="true">03</span>
+                <span class="piece">Space Race Dub</span><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg>
+              </button>
+              <div class="transport">
+                <span class="elapsed">0:00</span>
+                <div class="wave"><input type="range" min="0" max="100" step="0.05" value="0" aria-label="Positie in Space Race Dub"></div>
+                <span class="duration">0:56</span>
+              </div>
+            </li>
+            <li class="recording" data-track="here-comes-the-king">
+              <audio preload="none" controls src="media/dub-here-comes-the-king.mp3"></audio>
+              <button type="button" class="listen" aria-pressed="false" aria-label="Speel Here Comes the King">
+                <span class="number" aria-hidden="true">04</span>
+                <span class="piece">Here Comes the King</span><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg>
+              </button>
+              <div class="transport">
+                <span class="elapsed">0:00</span>
+                <div class="wave"><input type="range" min="0" max="100" step="0.05" value="0" aria-label="Positie in Here Comes the King"></div>
+                <span class="duration">0:56</span>
+              </div>
+            </li>
+          </ol>
+          <p class="dub-links">Fragmenten uit <a href="https://www.patreon.com/posts/i-love-dub-154396958" target="_blank" rel="noopener"><i>I love DUB</i> <span aria-hidden="true">↗</span></a><br>
+            <a href="https://vanackerartgallery.substack.com/p/i-love-dub" target="_blank" rel="noopener" lang="en">The psychology of dub music <span aria-hidden="true">↗</span></a>
+          </p>
+        </div>
+      </div>
+    </article>
+    <article id="after" class="view world" hidden>
+      <nav class="within" aria-label="Projecten & Werken">
+        <a href="#works"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg>Projecten & Werken</a>
+        <a class="language" lang="en" hreflang="en" href="en/index.html#after">English</a>
+        <a class="prev" href="#dub" aria-label="Dub" title="Dub"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg></a>
+        <a href="#choir" aria-label="Muziek voor Koor, Orgel en Saxofoon" title="Muziek voor Koor, Orgel en Saxofoon"><svg viewBox="0 0 24 24" class="ico next" aria-hidden="true"><path d="M3 12H21M14 5L21 12L14 19"/></svg></a>
+      </nav>
+      <div class="stage">
+        <div class="after-top"><h1>After All (2023)</h1><p class="description">- Compositie voor dansvoorstelling over klimaatverandering.</p></div>
+        <div class="print"><a class="enlarge " data-set="after" aria-label="Vergroot After All (2023)" href="media/after.svg"><img class="" src="media/after.svg" alt="After All (2023)" loading="lazy"></a><canvas class="trace" aria-hidden="true" hidden></canvas></div>
+        <div class="recording">
+      <audio controls preload="none" src="media/after.mp3"></audio>
+      <button class="listen" aria-label="Afspelen After All" aria-pressed="false"><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg></button>
+      <span class="piece">After All</span>
+      <span class="duration">1:44</span>
+      <div class="wave">
+        <svg viewBox="0 0 840 48" preserveAspectRatio="none" aria-hidden="true"><path id="line-after" d="M0 14.6v18.8M2 9.3v29.5M4 11.0v26.0M6 12.0v23.9M8 10.6v26.7M10 11.0v26.0M12 13.3v21.3M14 10.4v27.2M16 10.7v26.6M18 11.5v25.0M20 12.1v23.9M22 12.7v22.6M24 12.8v22.3M26 14.2v19.6M28 14.4v19.2M30 13.4v21.2M32 13.7v20.5M34 14.0v20.1M36 15.0v18.0M38 15.9v16.1M40 16.7v14.7M42 17.0v14.0M44 17.3v13.5M46 16.9v14.2M48 17.1v13.7M50 16.7v14.5M52 17.0v14.1M54 16.5v15.1M56 15.2v17.6M58 15.6v16.8M60 15.3v17.3M62 14.5v19.0M64 15.2v17.6M66 13.7v20.7M68 14.0v20.0M70 13.1v21.8M72 13.6v20.8M74 14.4v19.2M76 14.0v20.1M78 14.7v18.6M80 13.1v21.7M82 10.9v26.2M84 11.3v25.4M86 13.3v21.4M88 12.0v23.9M90 14.3v19.4M92 14.9v18.2M94 15.5v17.1M96 16.2v15.6M98 16.4v15.2M100 1.2v45.6M102 1.0v46.0M104 2.4v43.2M106 3.4v41.3M108 1.8v44.5M110 1.7v44.7M112 7.1v33.8M114 5.2v37.6M116 4.1v39.7M118 3.2v41.6M120 3.5v40.9M122 6.0v36.0M124 6.5v35.0M126 8.4v31.1M128 10.0v28.0M130 11.0v26.1M132 12.0v24.0M134 10.5v27.1M136 8.4v31.1M138 9.4v29.2M140 9.5v29.1M142 8.5v31.1M144 9.6v28.7M146 10.3v27.4M148 11.3v25.4M150 6.0v36.1M152 2.7v42.7M154 2.7v42.6M156 1.4v45.3M158 2.3v43.3M160 4.2v39.5M162 6.9v34.2M164 6.7v34.6M166 7.6v32.9M168 8.2v31.6M170 9.2v29.6M172 9.3v29.4M174 9.3v29.4M176 9.9v28.2M178 10.4v27.3M180 10.7v26.6M182 10.5v27.0M184 9.8v28.3M186 9.8v28.5M188 11.5v25.1M190 12.1v23.9M192 14.1v19.7M194 14.8v18.4M196 11.3v25.4M198 10.9v26.3M200 11.1v25.8M202 11.8v24.4M204 11.7v24.6M206 12.2v23.7M208 11.5v25.0M210 13.2v21.7M212 13.7v20.7M214 14.8v18.4M216 15.1v17.9M218 15.6v16.9M220 16.3v15.3M222 16.0v16.0M224 15.8v16.4M226 16.6v14.9M228 17.8v12.5M230 17.2v13.5M232 14.7v18.6M234 14.0v20.1M236 15.0v18.0M238 16.5v14.9M240 17.3v13.4M242 17.2v13.7M244 16.8v14.3M246 16.9v14.2M248 16.5v15.0M250 17.0v14.0M252 17.6v12.7M254 18.1v11.7M256 18.5v11.1M258 19.2v9.5M260 16.0v16.1M262 6.3v35.4M264 5.9v36.1M266 7.2v33.6M268 8.3v31.3M270 9.3v29.4M272 10.0v28.0M274 11.2v25.5M276 10.1v27.8M278 9.5v29.0M280 10.7v26.5M282 9.9v28.2M284 10.9v26.1M286 13.0v21.9M288 14.6v18.9M290 12.6v22.8M292 7.4v33.1M294 8.1v31.8M296 9.8v28.3M298 10.1v27.8M300 10.1v27.7M302 8.0v31.9M304 8.8v30.4M306 10.2v27.6M308 8.0v31.9M310 7.9v32.3M312 9.7v28.5M314 11.0v26.1M316 10.6v26.9M318 10.9v26.2M320 12.4v23.3M322 12.8v22.4M324 12.6v22.8M326 13.7v20.6M328 14.7v18.7M330 15.5v17.0M332 11.8v24.4M334 11.0v26.1M336 11.0v25.9M338 11.4v25.2M340 11.5v24.9M342 12.1v23.8M344 12.9v22.1M346 11.4v25.1M348 10.4v27.1M350 14.1v19.9M352 8.2v31.7M354 4.8v38.3M356 7.4v33.3M358 6.5v34.9M360 5.9v36.2M362 7.0v33.9M364 8.5v31.1M366 10.6v26.8M368 11.3v25.3M370 12.2v23.5M372 12.5v23.0M374 13.4v21.2M376 13.6v20.8M378 13.5v21.1M380 15.2v17.7M382 11.0v26.0M384 11.1v25.8M386 9.6v28.9M388 10.7v26.5M390 12.7v22.6M392 13.1v21.8M394 14.0v20.0M396 13.3v21.4M398 5.5v37.0M400 3.5v40.9M402 1.8v44.5M404 3.9v40.1M406 7.6v32.7M408 6.1v35.9M410 4.0v40.0M412 5.1v37.9M414 9.9v28.2M416 14.9v18.3M418 12.1v23.8M420 10.0v28.0M422 10.8v26.5M424 14.3v19.4M426 15.5v17.0M428 9.0v30.0M430 7.2v33.5M432 5.9v36.1M434 10.8v26.4M436 11.3v25.4M438 12.2v23.7M440 12.7v22.5M442 13.4v21.3M444 9.4v29.2M446 8.6v30.7M448 8.3v31.4M450 7.8v32.4M452 9.0v30.0M454 9.9v28.1M456 11.7v24.6M458 11.8v24.5M460 12.3v23.4M462 14.1v19.9M464 15.4v17.2M466 15.9v16.3M468 16.0v16.1M470 15.9v16.1M472 16.3v15.4M474 16.9v14.2M476 17.1v13.9M478 16.2v15.6M480 16.0v16.0M482 16.3v15.4M484 16.3v15.4M486 16.4v15.3M488 16.1v15.7M490 16.4v15.2M492 17.5v13.1M494 17.4v13.2M496 17.2v13.6M498 17.4v13.2M500 17.1v13.9M502 18.0v12.0M504 17.8v12.4M506 16.2v15.5M508 11.5v25.0M510 7.0v34.1M512 8.8v30.3M514 10.3v27.3M516 10.9v26.1M518 11.9v24.1M520 11.7v24.5M522 11.6v24.8M524 9.1v29.8M526 9.2v29.6M528 11.5v25.0M530 12.3v23.4M532 11.8v24.3M534 13.9v20.2M536 15.2v17.6M538 12.3v23.4M540 10.9v26.2M542 10.8v26.5M544 10.7v26.5M546 12.1v23.8M548 11.3v25.5M550 10.7v26.5M552 12.5v23.0M554 10.4v27.3M556 10.3v27.4M558 11.5v25.0M560 11.3v25.4M562 12.0v23.9M564 12.8v22.4M566 12.9v22.1M568 13.5v20.9M570 15.1v17.9M572 15.7v16.6M574 16.6v14.8M576 17.0v14.0M578 16.7v14.5M580 14.5v18.9M582 13.6v20.9M584 13.9v20.2M586 14.8v18.3M588 16.0v16.0M590 16.1v15.8M592 16.2v15.6M594 11.5v25.0M596 14.1v19.7M598 14.3v19.3M600 15.1v17.9M602 16.8v14.4M604 15.2v17.5M606 16.3v15.5M608 17.7v12.6M610 17.3v13.4M612 17.6v12.7M614 17.1v13.7M616 17.4v13.1M618 17.4v13.2M620 16.7v14.7M622 17.2v13.5M624 16.8v14.3M626 16.9v14.3M628 16.1v15.8M630 15.5v17.0M632 16.5v15.1M634 18.2v11.6M636 18.7v10.7M638 19.3v9.5M640 19.4v9.2M642 19.3v9.4M644 19.0v10.0M646 19.2v9.5M648 19.7v8.7M650 19.1v9.9M652 19.4v9.1M654 19.5v9.0M656 19.5v8.9M658 20.1v7.8M660 19.7v8.5M662 20.0v7.9M664 20.1v7.8M666 20.7v6.6M668 20.7v6.7M670 20.5v7.1M672 20.8v6.5M674 20.8v6.3M676 21.0v6.1M678 20.9v6.1M680 21.3v5.4M682 21.6v4.8M684 21.7v4.6M686 21.6v4.8M688 21.2v5.7M690 13.6v20.7M692 11.3v25.4M694 10.9v26.2M696 11.0v26.1M698 11.3v25.4M700 11.7v24.5M702 12.2v23.5M704 12.7v22.7M706 13.0v22.0M708 13.4v21.1M710 13.8v20.4M712 11.7v24.7M714 11.5v25.1M716 11.7v24.5M718 12.4v23.3M720 12.6v22.8M722 12.5v22.9M724 12.4v23.1M726 13.3v21.3M728 13.8v20.4M730 12.6v22.9M732 11.8v24.5M734 12.8v22.3M736 13.4v21.2M738 13.3v21.3M740 14.5v19.0M742 14.9v18.3M744 17.7v12.6M746 18.8v10.3M748 19.1v9.9M750 18.2v11.6M752 18.9v10.3M754 18.0v12.0M756 18.2v11.6M758 18.7v10.6M760 18.1v11.9M762 17.9v12.1M764 18.1v11.7M766 17.0v14.0M768 14.9v18.2M770 15.1v17.8M772 14.8v18.3M774 16.0v16.0M776 15.9v16.2M778 18.0v12.1M780 17.9v12.2M782 19.1v9.8M784 14.4v19.3M786 13.2v21.6M788 13.1v21.8M790 12.7v22.5M792 14.4v19.1M794 13.5v21.0M796 15.4v17.3M798 15.6v16.8M800 17.1v13.8M802 16.9v14.1M804 17.8v12.4M806 17.4v13.2M808 19.0v10.0M810 20.5v6.9M812 20.7v6.7M814 20.5v7.0M816 20.9v6.2M818 16.2v15.7M820 18.5v11.1M822 20.5v6.9M824 20.5v7.0M826 19.5v9.0M828 19.4v9.2M830 20.1v7.9M832 20.4v7.2M834 20.9v6.2M836 20.6v6.8M838 22.6v2.7"/><use href="#line-after"/></svg>
+        <input aria-label="Positie in After All" type="range" min="0" max="100" step=".1" value="0">
+      </div>
+    </div>
+        <div class="after-notes">
+          <div class="piece-info">
+            <h2><a href="https://www.niekwagenaarsnymphs.com/after-all" target="_blank" rel="noopener">Niek Wagenaar’s Nymphs</a></h2>
+            <p>Concept en choreografie<br>Niek Wagenaar</p>
+            <p>Muziek<br>Brant Peije Teunis</p>
+            <p>Dans bij de première<br>Filippo Gualandris, Nathalie Schmidt,<br>Keanah Simin, Niek Wagenaar</p>
+            <p>Lichtontwerp<br>Rodrigo Ribeiro</p>
+            <p>Dramaturgie<br>Lisa van den Burg</p>
+            <p>30 min</p>
+          </div>
+          <div class="piece-story">
+            <p>Tussen de stellingen van een magazijn in Alkmaar zwelt een lage brom aan. Een danseres in een rode jurk komt langzaam in beweging. Zo begon de première van <em>After All</em>.</p>
+            <p>Na een ramp is er plotseling aan alles gebrek. Vier mensen zoeken houvast bij elkaar. Als de muziek bijna helemaal stilvalt, blijft er één hoge toon over. Dan dansen ze een wals.</p>
+            <p>In het Amsterdamse Bos dansten de vier vanaf de oever het water in. In Heerlen speelden ze op het dak van een parkeergarage, in de wind en de hagel.</p>
+            <blockquote>
+              <p>“[…] dreigend, als storm in de bomen. Soms met felle uithalen, dan lispelend als voorjaarsklanken.”</p>
+              <cite>Kester Freriks over de muziek, <a href="https://www.theaterkrant.nl/nieuws/zelfs-het-water-fungeert-als-podium-op-het-nieuwe-makers-festival-boslab/" target="_blank" rel="noopener">Theaterkrant</a> · 27 juli 2023</cite>
+            </blockquote>
+          </div>
+          <div class="after-photos">
+            <a class="enlarge" data-set="after-photos" data-credit="Foto Moon Saris" data-source="https://www.theaterkrant.nl/recensie/after-all/nymphs/" aria-label="Vergroot · Vier dansers tussen de stellingen van een magazijn in Alkmaar" href="media/after-alkmaar.webp"><img src="media/after-alkmaar.webp" loading="lazy" alt="Vier dansers tussen de stellingen van een magazijn in Alkmaar"></a>
+            <a class="enlarge" data-set="after-photos" data-credit="Foto Sjoerd Derine" data-source="https://www.theaterkrant.nl/nieuws/zelfs-het-water-fungeert-als-podium-op-het-nieuwe-makers-festival-boslab/" aria-label="Vergroot · Een danser houdt het hoofd van een ander vast in het water van het Amsterdamse Bos" href="media/after-bos1.webp"><img src="media/after-bos1.webp" loading="lazy" alt="Een danser houdt het hoofd van een ander vast in het water van het Amsterdamse Bos"></a>
+            <a class="enlarge" data-set="after-photos" data-credit="Foto Sjoerd Derine" data-source="https://www.theaterkrant.nl/nieuws/zelfs-het-water-fungeert-als-podium-op-het-nieuwe-makers-festival-boslab/" aria-label="Vergroot · Vier dansers op de oever bij het Boslab Theaterfestival" href="media/after-bos2.webp"><img src="media/after-bos2.webp" loading="lazy" alt="Vier dansers op de oever bij het Boslab Theaterfestival"></a>
+          </div>
+          <h2>Speelplekken</h2>
+          <div class="itinerary">
+            <ul>
+              <li><time datetime="2023-05-20">20.05.2023</time><span>Alkmaar</span><div><a href="https://www.karavaan.nl/voorstellingen/dansvoorstelling-niekwagenaar/" target="_blank" rel="noopener">Karavaan Festival</a><br>Schuurman Groep · première</div></li>
+              <li><time datetime="2023-05-31">31.05.2023</time><span>Delft</span><div><a href="https://delftfringefestival.nl/nieuws/354/fantastische-opening-delft-fringe-festival" target="_blank" rel="noopener">Delft Fringe Festival</a><br>Theater de Veste</div></li>
+              <li><time datetime="2023-06-10">10.06.2023</time><span>Delft</span><div><a href="https://www.niekwagenaarsnymphs.com/agenda/event-two-bnnt6-36tj7-95ah9" target="_blank" rel="noopener">Delft Fringe Festival</a><br>De Sigarenfabriek</div></li>
+              <li><time datetime="2023-06-11">11.06.2023</time><span>Delft</span><div><a href="https://www.niekwagenaarsnymphs.com/agenda/event-two-bnnt6-8axsf-twr4m" target="_blank" rel="noopener">Delft Fringe Festival</a><br>Museum Prinsenhof Delft</div></li>
+              <li><time datetime="2023-07-15">15.07.2023</time><span>Amsterdam</span><div><a href="https://www.niekwagenaarsnymphs.com/agenda/time-of-my-life-something-else-after-all-triple-bill" target="_blank" rel="noopener">Triple Bill</a><br>Amsterdams Theaterhuis</div></li>
+              <li><time datetime="2023-07-25">25.07 – 05.08.2023</time><span>Amsterdam</span><div><a href="https://www.niekwagenaarsnymphs.com/agenda/ya44td1v8u8scp4p2gb1ytqht10h8q" target="_blank" rel="noopener">Boslab Theaterfestival</a><br>Amsterdamse Bostheater</div></li>
+              <li><time datetime="2024-01-16">16.01.2024</time><span>Utrecht</span><div><a href="https://www.niekwagenaarsnymphs.com/agenda/after-all-rising-tide-at-stadsschouwburg-utrecht" target="_blank" rel="noopener">Rising Tide</a><br>Stadsschouwburg Utrecht</div></li>
+              <li><time datetime="2024-01-29">29 – 30.01.2024</time><span>Arnhem</span><div><a href="https://www.niekwagenaarsnymphs.com/agenda/after-all-at-theater-ad-rijn-dfpn23" target="_blank" rel="noopener">Dance Flavours Performance Night #23</a><br>Theater a/d Rijn</div></li>
+              <li><time datetime="2024-02-24">24.02.2024</time><span>Heerlen</span><div><a href="https://www.niekwagenaarsnymphs.com/agenda/after-all-at-theater-ad-rijn-dfpn23-64s65-rl82m" target="_blank" rel="noopener">schrit_tmacher Festival</a><br>StadsDAKtuin</div></li>
+              <li><time datetime="2024-08-29">29.08.2024</time><span>Seoul, Zuid-Korea</span><div><a href="https://theater.arko.or.kr/product/performance/259124" target="_blank" rel="noopener">ChangMu International Performing Arts Festival</a><br>ARKO Arts Theater · Main Hall</div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>    <article id="eye" class="view world" hidden>
+      <nav class="within" aria-label="Projecten & Werken">
+        <a href="#works"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg>Projecten & Werken</a>
+        <a class="language" lang="en" hreflang="en" href="en/index.html#eye">English</a>
+        <a class="prev" href="#grass" aria-label="Tall Grass" title="Tall Grass"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg></a>
+        <a href="#carillon" aria-label="Compositie voor carillon" title="Compositie voor carillon"><svg viewBox="0 0 24 24" class="ico next" aria-hidden="true"><path d="M3 12H21M14 5L21 12L14 19"/></svg></a>
+      </nav>
+      <div class="stage">
+        <div class="reel">
+          <figure class="eye-film">
+            <div class="projection">
+              <a class="film-start" href="https://www.youtube.com/watch?v=GHwa78-YFY8&amp;t=5315s" target="_blank" rel="noopener" aria-label="Afspelen vanaf 1:28:35 · The Last of the Mohicans">
+                <img class="" src="media/eye1.webp" alt="" loading="lazy"><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg>
+              </a>
+              <template><iframe title="HKU meets EYE · The Last of the Mohicans · 1:28:35" src="https://www.youtube-nocookie.com/embed/GHwa78-YFY8?start=5315&amp;playsinline=1&amp;autoplay=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></template>
+            </div>
+            <figcaption><cite>The Last of the Mohicans</cite><a href="https://www.youtube.com/watch?v=GHwa78-YFY8&amp;t=5315s" target="_blank" rel="noopener" aria-label="Afspelen vanaf 1:28:35 · YouTube">YouTube · 1:28:35 <svg viewBox="0 0 24 24" class="ico out" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a></figcaption>
+          </figure>
+          <a class="enlarge " data-set="eye" aria-label="Vergroot HKU meets EYE (2022)" href="media/eye2.webp"><img class="" src="media/eye2.webp" alt="HKU meets EYE (2022)" loading="lazy"></a><a class="enlarge " data-set="eye" aria-label="Vergroot HKU meets EYE (2022)" href="media/eye4.webp"><img class="" src="media/eye4.webp" alt="HKU meets EYE (2022)" loading="lazy"></a><a class="enlarge " data-set="eye" aria-label="Vergroot HKU meets EYE (2022)" href="media/eye0.webp"><img class="" src="media/eye0.webp" alt="HKU meets EYE (2022)" loading="lazy"></a><a class="enlarge " data-set="eye" aria-label="Vergroot HKU meets EYE (2022)" href="media/eye3.webp"><img class="" src="media/eye3.webp" alt="HKU meets EYE (2022)" loading="lazy"></a>
+        </div>
+        <div class="silent"><h1>HKU meets EYE (2022)</h1><p class="description">- Compositie en live uitvoering bij historisch filmmateriaal.</p><a class="enlarge " data-set="eye" aria-label="Vergroot HKU meets EYE" href="media/eye-score.webp"><img class="" src="media/eye-score.webp" alt="HKU meets EYE" loading="lazy"></a></div>
+      </div>
+    </article>    <article id="grass" class="view world" hidden>
+      <nav class="within" aria-label="Projecten & Werken">
+        <a href="#works"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg>Projecten & Werken</a>
+        <a class="language" lang="en" hreflang="en" href="en/index.html#grass">English</a>
+        <a class="prev" href="#kirac" aria-label="Under a Sinking Sun" title="Under a Sinking Sun"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg></a>
+        <a href="#eye" aria-label="HKU meets EYE" title="HKU meets EYE"><svg viewBox="0 0 24 24" class="ico next" aria-hidden="true"><path d="M3 12H21M14 5L21 12L14 19"/></svg></a>
+      </nav>
+      <div class="stage">
+        <div class="poster"><h1>Tall Grass</h1>
+          <p>Ik zing in Tall Grass, een punkband uit Amsterdam. Onze eerste EP <a href="https://open.spotify.com/album/5IJjWqfgiBDELtaKmY3cnq"><cite>If You’re Looking</cite></a> kwam uit op <time datetime="2026-11-20">20 november 2026</time>.</p>
+          <a href="https://tallgrass.band" target="_blank" rel="noopener">Tall Grass <svg viewBox="0 0 24 24" class="ico out" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a>
+        </div>
+        <a class="enlarge grass-first" data-set="grass" aria-label="Vergroot Tall Grass · Wolvenplein" href="images/wolvenplein-10.webp"><img class="" src="images/wolvenplein-10.webp" alt="Tall Grass · Wolvenplein" loading="lazy"></a>
+        <div class="prints">
+          <a class="enlarge " data-set="grass" aria-label="Vergroot Tall Grass" href="images/maloe-melo.webp"><img class="" src="images/maloe-melo.webp" alt="Tall Grass" loading="lazy"></a><a class="enlarge " data-set="grass" aria-label="Vergroot Tall Grass" href="images/flux.webp"><img class="" src="images/flux.webp" alt="Tall Grass" loading="lazy"></a><a class="enlarge " data-set="grass" aria-label="Vergroot Tall Grass" href="images/wolvenplein-4.webp"><img class="" src="images/wolvenplein-4.webp" alt="Tall Grass" loading="lazy"></a><a class="enlarge " data-set="grass" aria-label="Vergroot Tall Grass" href="images/nieuwe-anita.webp"><img class="" src="images/nieuwe-anita.webp" alt="Tall Grass" loading="lazy"></a><a class="enlarge " data-set="grass" aria-label="Vergroot Tall Grass" href="images/flux-band.webp"><img class="" src="images/flux-band.webp" alt="Tall Grass" loading="lazy"></a><a class="enlarge " data-set="grass" aria-label="Vergroot Tall Grass" href="images/wolvenplein-2.webp"><img class="" src="images/wolvenplein-2.webp" alt="Tall Grass" loading="lazy"></a>
+        </div>
+      </div>
+    </article>    <article id="kirac" class="view world" hidden>
+      <nav class="within" aria-label="Projecten & Werken">
+        <a href="#works"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg>Projecten & Werken</a>
+        <a class="language" lang="en" hreflang="en" href="en/index.html#kirac">English</a>
+        <a class="prev" href="#winter" aria-label="Niemand is een eiland" title="Niemand is een eiland"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg></a>
+        <a href="#grass" aria-label="Tall Grass" title="Tall Grass"><svg viewBox="0 0 24 24" class="ico next" aria-hidden="true"><path d="M3 12H21M14 5L21 12L14 19"/></svg></a>
+      </nav>
+      <div class="stage">
+        <div class="soundtrack">
+          <a class="enlarge" data-set="sinking-sun" href="media/sinking-sun.webp" data-credit="Hoes van de titeltrack · SoundCloud" data-source="https://soundcloud.com/brant-teunis/under-a-sinking-sun" aria-label="Vergroot de hoes"><img class="" src="media/sinking-sun.webp" alt="Hoes van de titeltrack · Under a Sinking Sun" loading="lazy"></a>
+          <div class="title-track">
+            <h1>Under a Sinking Sun - KIRAC Episode 24 (2023)</h1><p class="description">- Originele soundtrack voor film.</p>
+            <div class="recording">
+      <audio controls preload="none" src="media/sinking-sun.mp3"></audio>
+      <button class="listen" aria-label="Afspelen Under a Sinking Sun" aria-pressed="false"><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg></button>
+      <span class="elapsed">0:00</span><span class="piece screen-only">Under a Sinking Sun</span>
+      <span class="duration">4:32</span>
+      <div class="wave">
+        <svg viewBox="0 0 840 48" preserveAspectRatio="none" aria-hidden="true"><path id="line-sinking-sun" d="M0 20.1v7.7M2 16.1v15.7M4 12.4v23.2M6 13.3v21.4M8 10.5v26.9M10 13.0v22.0M12 15.3v17.3M14 11.3v25.4M16 9.6v28.8M18 12.8v22.3M20 11.5v25.0M22 12.0v23.9M24 14.1v19.7M26 15.6v16.8M28 16.3v15.4M30 17.2v13.7M32 18.3v11.5M34 19.8v8.4M36 19.1v9.8M38 14.2v19.7M40 13.8v20.3M42 12.8v22.5M44 11.3v25.3M46 12.2v23.7M48 14.0v20.0M50 13.7v20.5M52 12.4v23.1M54 12.6v22.9M56 10.9v26.2M58 12.1v23.8M60 13.4v21.3M62 9.4v29.3M64 8.7v30.6M66 7.9v32.1M68 6.9v34.2M70 7.3v33.3M72 9.9v28.2M74 9.8v28.4M76 8.0v32.0M78 12.3v23.5M80 20.4v7.1M82 22.5v2.9M84 18.2v11.6M86 13.6v20.8M88 11.8v24.4M90 13.2v21.5M92 11.3v25.5M94 12.0v24.0M96 13.6v20.9M98 11.1v25.9M100 10.2v27.6M102 13.5v20.9M104 11.4v25.2M106 12.9v22.2M108 13.7v20.6M110 13.8v20.4M112 13.2v21.5M114 13.1v21.8M116 13.2v21.6M118 13.1v21.8M120 13.2v21.6M122 14.0v20.1M124 12.8v22.3M126 12.5v23.1M128 12.7v22.5M130 12.9v22.1M132 12.1v23.8M134 12.6v22.7M136 12.6v22.9M138 11.3v25.5M140 10.3v27.4M142 8.3v31.3M144 6.8v34.5M146 7.2v33.6M148 6.6v34.7M150 7.1v33.8M152 7.2v33.6M154 8.1v31.8M156 10.8v26.3M158 16.7v14.6M160 20.9v6.3M162 22.6v2.8M164 23.0v2.0M166 23.0v2.0M168 23.0v2.0M170 22.4v3.2M172 21.2v5.7M174 19.8v8.3M176 18.9v10.2M178 19.2v9.7M180 20.4v7.2M182 21.3v5.5M184 20.2v7.5M186 19.5v9.0M188 19.7v8.5M190 18.3v11.5M192 18.8v10.5M194 14.2v19.5M196 12.5v23.0M198 11.9v24.2M200 12.1v23.8M202 12.2v23.5M204 15.2v17.6M206 16.3v15.3M208 17.2v13.6M210 16.4v15.3M212 10.7v26.6M214 10.3v27.4M216 10.6v26.9M218 11.3v25.3M220 9.8v28.4M222 10.5v27.0M224 14.3v19.4M226 13.0v22.0M228 5.8v36.4M230 5.8v36.4M232 7.4v33.1M234 8.2v31.5M236 9.9v28.2M238 11.7v24.6M240 15.8v16.5M242 18.7v10.5M244 20.6v6.7M246 19.3v9.3M248 17.2v13.7M250 17.1v13.8M252 17.3v13.3M254 16.6v14.7M256 15.9v16.1M258 16.1v15.8M260 15.2v17.6M262 14.8v18.5M264 14.8v18.3M266 14.8v18.4M268 14.3v19.4M270 14.6v18.8M272 11.7v24.6M274 10.7v26.5M276 8.8v30.3M278 8.3v31.4M280 7.3v33.4M282 6.6v34.9M284 10.2v27.6M286 13.5v21.1M288 14.6v18.8M290 16.0v16.1M292 14.4v19.3M294 14.9v18.2M296 15.5v17.0M298 15.5v17.0M300 14.7v18.7M302 13.0v22.0M304 12.7v22.6M306 12.9v22.2M308 14.0v20.1M310 18.1v11.7M312 18.5v11.1M314 18.1v11.7M316 17.7v12.5M318 16.4v15.2M320 17.1v13.9M322 16.3v15.3M324 15.9v16.2M326 15.8v16.4M328 14.7v18.5M330 12.9v22.2M332 12.0v24.0M334 11.2v25.6M336 11.2v25.7M338 11.5v25.0M340 13.9v20.1M342 14.6v18.8M344 13.7v20.6M346 14.7v18.7M348 15.0v18.1M350 16.4v15.2M352 17.5v13.0M354 20.5v7.0M356 21.9v4.3M358 16.5v14.9M360 4.9v38.1M362 2.9v42.3M364 1.0v46.0M366 2.4v43.3M368 2.9v42.1M370 4.2v39.5M372 5.1v37.9M374 8.8v30.4M376 16.8v14.5M378 17.0v14.1M380 16.5v14.9M382 16.4v15.1M384 16.2v15.6M386 16.7v14.7M388 15.9v16.1M390 16.3v15.4M392 15.6v16.8M394 15.5v17.0M396 15.5v17.0M398 15.3v17.3M400 15.7v16.6M402 15.3v17.4M404 16.0v16.0M406 12.4v23.2M408 12.3v23.5M410 11.7v24.6M412 11.2v25.5M414 10.8v26.4M416 10.4v27.2M418 9.8v28.3M420 9.8v28.5M422 9.4v29.2M424 11.1v25.9M426 14.0v20.0M428 19.6v8.7M430 22.0v4.1M432 22.9v2.2M434 23.0v2.0M436 22.9v2.2M438 18.9v10.3M440 14.8v18.5M442 11.4v25.2M444 13.1v21.9M446 12.1v23.8M448 13.7v20.6M450 12.8v22.4M452 9.5v29.0M454 11.6v24.8M456 12.3v23.4M458 11.1v25.8M460 14.8v18.4M462 16.5v15.0M464 17.1v13.7M466 18.3v11.4M468 20.4v7.1M470 21.8v4.4M472 18.7v10.5M474 14.6v18.7M476 13.8v20.3M478 12.5v22.9M480 13.7v20.6M482 15.0v17.9M484 15.1v17.8M486 13.7v20.6M488 12.7v22.7M490 10.4v27.2M492 10.5v27.1M494 12.4v23.1M496 14.6v18.7M498 15.0v17.9M500 16.5v15.0M502 19.9v8.2M504 18.9v10.2M506 16.0v16.0M508 15.2v17.6M510 15.3v17.4M512 14.6v18.8M514 14.1v19.9M516 15.7v16.6M518 13.1v21.7M520 13.8v20.5M522 15.6v16.9M524 14.8v18.5M526 16.0v15.9M528 17.5v13.1M530 17.4v13.3M532 17.5v13.1M534 16.8v14.4M536 16.7v14.7M538 20.2v7.6M540 21.1v5.9M542 23.0v2.0M544 23.0v2.0M546 20.2v7.6M548 18.1v11.9M550 17.3v13.5M552 16.9v14.3M554 17.4v13.2M556 16.8v14.5M558 16.7v14.7M560 16.7v14.7M562 16.1v15.7M564 16.6v14.7M566 16.4v15.1M568 16.5v15.0M570 16.6v14.8M572 16.4v15.2M574 15.3v17.5M576 12.2v23.6M578 12.0v24.0M580 12.4v23.1M582 11.3v25.3M584 10.6v26.8M586 10.1v27.9M588 11.3v25.4M590 11.9v24.3M592 11.3v25.4M594 13.1v21.8M596 17.2v13.7M598 19.4v9.2M600 22.1v3.8M602 23.0v2.0M604 21.1v5.7M606 14.2v19.6M608 12.7v22.6M610 12.4v23.3M612 11.3v25.4M614 10.1v27.8M616 10.1v27.8M618 10.3v27.5M620 10.8v26.3M622 9.9v28.1M624 9.5v29.0M626 9.1v29.9M628 9.6v28.8M630 9.6v28.8M632 10.0v28.0M634 10.2v27.7M636 10.2v27.6M638 9.6v28.9M640 9.6v28.9M642 11.0v26.0M644 14.3v19.4M646 15.8v16.3M648 16.7v14.6M650 15.5v17.0M652 14.6v18.9M654 14.9v18.2M656 13.7v20.7M658 15.4v17.1M660 15.4v17.2M662 15.0v17.9M664 14.6v18.9M666 14.4v19.1M668 15.1v17.9M670 15.3v17.4M672 15.3v17.4M674 14.8v18.5M676 14.4v19.3M678 14.8v18.3M680 18.3v11.5M682 21.3v5.4M684 22.6v2.7M686 22.2v3.6M688 19.5v9.1M690 14.8v18.4M692 14.4v19.1M694 14.2v19.6M696 14.3v19.4M698 14.0v19.9M700 13.7v20.5M702 13.8v20.4M704 12.4v23.2M706 10.9v26.1M708 12.3v23.3M710 13.8v20.3M712 13.5v21.0M714 14.1v19.8M716 14.0v20.0M718 16.1v15.7M720 18.8v10.5M722 21.0v6.0M724 20.0v8.0M726 17.3v13.4M728 16.9v14.3M730 16.9v14.1M732 17.3v13.4M734 16.0v16.0M736 15.7v16.6M738 15.7v16.7M740 15.4v17.1M742 15.0v18.0M744 14.7v18.5M746 14.6v18.8M748 15.3v17.4M750 12.2v23.7M752 10.1v27.7M754 8.4v31.3M756 7.2v33.7M758 6.1v35.8M760 5.6v36.7M762 7.8v32.5M764 13.2v21.6M766 15.2v17.5M768 16.3v15.4M770 16.0v16.1M772 12.5v23.0M774 13.9v20.3M776 15.4v17.2M778 15.8v16.4M780 13.4v21.2M782 13.0v21.9M784 13.3v21.4M786 11.5v25.0M788 16.5v14.9M790 17.6v12.7M792 17.8v12.4M794 15.8v16.4M796 16.5v15.1M798 17.3v13.5M800 19.6v8.9M802 19.7v8.7M804 20.7v6.6M806 20.9v6.3M808 21.3v5.4M810 20.8v6.4M812 20.7v6.7M814 20.8v6.5M816 21.6v4.7M818 23.0v2.0M820 23.0v2.0M822 23.0v2.0M824 23.0v2.0M826 23.0v2.0M828 23.0v2.0M830 23.0v2.0M832 23.0v2.0M834 23.0v2.0M836 23.0v2.0M838 23.0v2.0"/><use href="#line-sinking-sun"/></svg>
+        <input aria-label="Positie in Under a Sinking Sun" type="range" min="0" max="100" step=".1" value="0">
+      </div>
+    </div>
+            <dl>
+              <dt>Compositie</dt><dd>Brant Peije Teunis</dd>
+              <dt>Mezzosopraan</dt><dd><a href="https://www.rwcmd.ac.uk/student-profiles/hella-termeulen" rel="noopener" target="_blank">Hella Termeulen</a></dd>
+              <dt>Mix</dt><dd>Daniel</dd>
+            </dl>
+            <div class="soundtrack-links"><a href="https://soundcloud.com/brant-teunis/under-a-sinking-sun" target="_blank" rel="noopener">SoundCloud <svg viewBox="0 0 24 24" class="ico out" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a><a href="https://www.youtube.com/watch?v=uxrgjaLWyzI" target="_blank" rel="noopener">Trailer <svg viewBox="0 0 24 24" class="ico out" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a></div>
+          </div>
+        </div>
+        <aside>
+          <a href="https://www.youtube.com/watch?v=uxrgjaLWyzI" target="_blank" rel="noopener" class="trailer" aria-label="Bekijk de trailer op YouTube"><img class="" src="media/kirac.jpg" alt="Under a Sinking Sun" loading="lazy"><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg></a>
+          <div><h2>Samenwerking met KIRAC</h2><p>Als componist ben ik onderdeel van het kunstcollectief <a href="https://www.keepingitrealartcritics.com/wordpress/about/">Keeping It Real Art Critics (KIRAC)</a>, waar ik bijdraag aan diverse artistieke projecten en films.</p></div>
+        </aside>
+      </div>
+    </article>    <article id="nymphs" class="view world" hidden>
+      <nav class="within" aria-label="Projecten & Werken">
+        <a href="#works"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg>Projecten & Werken</a>
+        <a class="language" lang="en" hreflang="en" href="en/index.html#nymphs">English</a>
+        <a class="prev" href="#dj" aria-label="DJ" title="DJ"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg></a>
+        <a href="#dub" aria-label="Dub" title="Dub"><svg viewBox="0 0 24 24" class="ico next" aria-hidden="true"><path d="M3 12H21M14 5L21 12L14 19"/></svg></a>
+      </nav>
+      <div class="stage">
+        <div class="choreography"><h1>Nymphs (2022)</h1><div><p class="description">- Muziek voor moderne dans. De voorstelling won de publieksprijs op Delft Fringe en de juryprijs op Mittelyoung.</p><p class="choreographer">Concept en choreografie<br><a href="https://www.niekwagenaarsnymphs.com/nymphs" target="_blank" rel="noopener">Niek Wagenaar</a></p></div><div class="recording">
+      <audio controls preload="none" src="media/nymphs.mp3"></audio>
+      <button class="listen" aria-label="Afspelen Nymphs" aria-pressed="false"><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg></button>
+      <span class="piece">Nymphs</span>
+      <span class="duration">1:25</span>
+      <div class="wave">
+        <svg viewBox="0 0 840 48" preserveAspectRatio="none" aria-hidden="true"><path id="line-nymphs" d="M0 14.3v19.3M2 9.4v29.3M4 8.5v30.9M6 8.0v32.0M8 8.0v31.9M10 5.7v36.7M12 4.9v38.2M14 5.8v36.3M16 6.1v35.7M18 5.6v36.8M20 5.6v36.7M22 6.3v35.3M24 5.7v36.6M26 6.7v34.7M28 6.5v35.0M30 6.4v35.2M32 7.5v32.9M34 7.1v33.8M36 7.4v33.1M38 7.6v32.8M40 7.3v33.4M42 7.3v33.4M44 7.8v32.4M46 8.2v31.7M48 9.0v30.1M50 9.4v29.2M52 8.7v30.6M54 9.0v30.1M56 7.9v32.1M58 7.2v33.6M60 7.2v33.5M62 6.8v34.4M64 7.1v33.7M66 7.1v33.8M68 6.1v35.7M70 7.0v33.9M72 7.2v33.6M74 7.4v33.3M76 7.4v33.2M78 6.5v35.0M80 7.5v33.1M82 7.1v33.9M84 7.0v34.0M86 7.4v33.3M88 7.5v33.0M90 8.0v32.1M92 8.8v30.4M94 8.7v30.6M96 8.6v30.9M98 6.6v34.9M100 6.3v35.5M102 5.1v37.9M104 4.9v38.2M106 5.1v37.8M108 5.6v36.8M110 6.1v35.9M112 5.7v36.5M114 5.5v37.1M116 5.9v36.2M118 5.1v37.7M120 5.4v37.2M122 5.1v37.8M124 5.6v36.8M126 5.7v36.6M128 5.2v37.7M130 4.5v38.9M132 3.2v41.6M134 2.9v42.1M136 4.0v40.0M138 3.7v40.7M140 4.0v40.0M142 4.6v38.7M144 5.2v37.6M146 5.7v36.7M148 5.9v36.1M150 5.5v37.0M152 6.0v36.0M154 5.7v36.5M156 6.2v35.7M158 7.7v32.6M160 9.1v29.8M162 8.9v30.3M164 8.2v31.6M166 9.4v29.3M168 11.8v24.3M170 14.4v19.3M172 12.0v23.9M174 9.8v28.4M176 7.9v32.2M178 7.6v32.8M180 6.3v35.3M182 5.8v36.4M184 5.3v37.4M186 5.0v38.0M188 5.9v36.2M190 5.0v37.9M192 5.1v37.8M194 5.3v37.3M196 6.1v35.7M198 7.2v33.6M200 5.8v36.4M202 6.0v36.1M204 5.2v37.6M206 5.2v37.5M208 5.5v37.0M210 4.4v39.2M212 4.0v40.0M214 3.6v40.7M216 4.0v40.1M218 2.6v42.7M220 1.6v44.7M222 2.0v44.0M224 1.8v44.3M226 1.8v44.4M228 2.5v43.1M230 2.4v43.3M232 3.1v41.8M234 3.2v41.7M236 3.7v40.6M238 3.1v41.7M240 3.0v42.1M242 3.2v41.6M244 3.4v41.3M246 3.4v41.1M248 4.5v38.9M250 5.3v37.4M252 5.2v37.5M254 5.4v37.2M256 6.0v36.1M258 6.0v36.1M260 6.9v34.1M262 8.1v31.8M264 8.0v32.0M266 8.9v30.3M268 9.2v29.6M270 8.2v31.5M272 8.2v31.6M274 7.5v33.0M276 7.3v33.4M278 7.8v32.4M280 8.0v31.9M282 7.2v33.6M284 7.1v33.9M286 7.6v32.8M288 8.3v31.4M290 7.5v32.9M292 7.0v34.1M294 8.5v31.0M296 8.9v30.2M298 9.4v29.2M300 8.0v31.9M302 8.0v31.9M304 9.8v28.4M306 11.0v26.1M308 11.6v24.8M310 11.2v25.7M312 9.5v29.0M314 8.8v30.4M316 7.5v33.0M318 6.7v34.5M320 6.6v34.7M322 6.5v34.9M324 7.0v34.0M326 6.5v35.0M328 7.1v33.7M330 7.0v34.0M332 6.9v34.1M334 7.2v33.6M336 7.2v33.5M338 7.5v32.9M340 7.8v32.5M342 8.0v32.1M344 7.4v33.3M346 7.7v32.6M348 7.3v33.3M350 7.3v33.5M352 6.8v34.4M354 5.8v36.3M356 4.8v38.4M358 1.9v44.2M360 1.0v46.0M362 1.6v44.7M364 1.4v45.1M366 2.0v44.0M368 1.7v44.6M370 2.6v42.7M372 3.5v41.1M374 1.7v44.5M376 3.0v42.0M378 2.1v43.7M380 2.6v42.7M382 3.3v41.4M384 2.4v43.1M386 2.7v42.7M388 3.8v40.3M390 3.2v41.7M392 4.4v39.3M394 3.6v40.8M396 5.5v37.0M398 3.2v41.5M400 3.7v40.7M402 3.3v41.3M404 2.9v42.3M406 3.3v41.4M408 2.8v42.4M410 2.9v42.3M412 4.9v38.2M414 7.8v32.3M416 9.8v28.3M418 11.2v25.7M420 12.7v22.6M422 14.2v19.6M424 15.5v17.0M426 16.8v14.4M428 17.8v12.5M430 18.8v10.4M432 19.8v8.4M434 20.7v6.6M436 21.5v5.0M438 22.1v3.7M440 22.2v3.6M442 22.3v3.3M444 22.2v3.6M446 22.7v2.6M448 22.8v2.4M450 22.9v2.2M452 22.7v2.7M454 22.7v2.7M456 22.8v2.4M458 23.0v2.0M460 22.9v2.1M462 23.0v2.0M464 23.0v2.0M466 22.8v2.4M468 21.1v5.7M470 19.1v9.7M472 17.2v13.6M474 17.0v14.1M476 15.5v17.1M478 15.5v17.0M480 14.5v19.0M482 14.1v19.7M484 13.1v21.9M486 14.5v18.9M488 13.9v20.1M490 14.5v18.9M492 13.7v20.6M494 14.2v19.6M496 13.7v20.6M498 14.7v18.7M500 14.0v20.0M502 14.5v19.0M504 13.5v21.0M506 14.2v19.7M508 14.5v19.0M510 17.0v13.9M512 17.6v12.8M514 18.5v10.9M516 18.6v10.8M518 19.9v8.2M520 20.2v7.6M522 21.0v6.0M524 21.2v5.6M526 22.0v4.0M528 21.4v5.1M530 19.9v8.2M532 18.3v11.3M534 16.8v14.5M536 16.6v14.8M538 15.3v17.5M540 14.9v18.2M542 14.4v19.3M544 14.8v18.4M546 14.5v18.9M548 14.4v19.3M550 14.2v19.7M552 14.6v18.9M554 14.8v18.4M556 14.3v19.5M558 14.2v19.5M560 13.7v20.6M562 13.6v20.7M564 13.0v22.0M566 13.5v21.0M568 13.5v21.0M570 13.3v21.5M572 12.0v24.1M574 12.4v23.3M576 12.4v23.2M578 12.6v22.8M580 11.7v24.7M582 12.1v23.9M584 12.1v23.8M586 12.9v22.2M588 12.4v23.3M590 12.6v22.8M592 13.0v22.0M594 12.7v22.6M596 11.6v24.8M598 11.4v25.2M600 11.5v25.0M602 11.0v26.0M604 10.2v27.6M606 10.3v27.4M608 11.2v25.6M610 11.8v24.5M612 11.5v25.0M614 11.5v25.0M616 11.5v25.0M618 12.5v22.9M620 10.3v27.4M622 9.4v29.1M624 9.9v28.2M626 10.2v27.6M628 7.3v33.4M630 6.0v36.1M632 8.0v32.1M634 6.8v34.5M636 7.1v33.8M638 6.6v34.7M640 6.9v34.3M642 6.0v35.9M644 6.2v35.5M646 4.8v38.5M648 3.6v40.9M650 4.6v38.9M652 4.2v39.6M654 4.1v39.8M656 4.7v38.7M658 5.5v37.0M660 2.8v42.5M662 6.9v34.2M664 5.1v37.7M666 4.5v38.9M668 5.5v37.0M670 5.2v37.6M672 2.5v43.0M674 5.7v36.6M676 4.8v38.5M678 5.6v36.9M680 8.0v32.0M682 5.2v37.6M684 5.3v37.4M686 6.6v34.9M688 6.6v34.8M690 6.5v35.0M692 5.5v37.0M694 6.2v35.6M696 5.6v36.9M698 5.1v37.8M700 5.7v36.5M702 6.7v34.5M704 6.4v35.3M706 6.9v34.3M708 7.0v34.1M710 6.7v34.6M712 6.8v34.3M714 6.4v35.2M716 3.8v40.4M718 5.3v37.4M720 4.8v38.4M722 3.4v41.2M724 4.4v39.1M726 6.6v34.7M728 4.3v39.3M730 5.5v37.0M732 5.0v38.1M734 3.0v41.9M736 4.9v38.3M738 5.3v37.4M740 3.4v41.1M742 4.4v39.2M744 3.6v40.9M746 3.4v41.2M748 5.1v37.9M750 5.7v36.5M752 6.3v35.4M754 5.7v36.7M756 5.0v37.9M758 4.0v40.0M760 4.2v39.5M762 4.0v39.9M764 4.3v39.5M766 4.9v38.3M768 4.9v38.3M770 5.8v36.4M772 6.3v35.3M774 5.6v36.9M776 6.1v35.9M778 6.6v34.9M780 4.9v38.2M782 5.0v38.0M784 5.3v37.5M786 2.8v42.5M788 3.7v40.7M790 5.5v37.1M792 5.2v37.5M794 6.2v35.6M796 6.8v34.4M798 7.0v33.9M800 6.9v34.2M802 7.3v33.3M804 6.1v35.8M806 5.4v37.2M808 4.3v39.3M810 6.1v35.8M812 7.7v32.6M814 7.7v32.6M816 9.6v28.8M818 9.5v29.0M820 10.0v28.0M822 11.2v25.7M824 11.5v25.0M826 13.2v21.5M828 13.3v21.5M830 15.3v17.4M832 16.3v15.3M834 18.2v11.6M836 19.6v8.9M838 21.7v4.6"/><use href="#line-nymphs"/></svg>
+        <input aria-label="Positie in Nymphs" type="range" min="0" max="100" step=".1" value="0">
+      </div>
+    </div></div>
+        <div class="sequence"><a class="enlarge" data-set="nymphs" data-credit="Foto Richard Beukelaar" data-source="https://www.lindewagemakers.com/nymphs" aria-label="Vergroot · Vijf dansers houden elkaars handen vast in het tegenlicht" href="media/nymphs2.webp"><img src="media/nymphs2.webp" loading="lazy" alt="Vijf dansers houden elkaars handen vast in het tegenlicht"></a><a class="enlarge" data-set="nymphs" data-credit="Beeld via Niek Wagenaar’s Nymphs" data-source="https://www.niekwagenaarsnymphs.com/nymphs" aria-label="Vergroot · Armen reiken omhoog in een smalle bundel licht" href="media/nymphs0.webp"><img src="media/nymphs0.webp" loading="lazy" alt="Armen reiken omhoog in een smalle bundel licht"></a><a class="enlarge" data-set="nymphs" data-credit="Beeld via Niek Wagenaar’s Nymphs" data-source="https://www.niekwagenaarsnymphs.com/" aria-label="Vergroot · Bewegende dansers laten sporen achter in oranje licht" href="media/nymphs4.webp"><img src="media/nymphs4.webp" loading="lazy" alt="Bewegende dansers laten sporen achter in oranje licht"></a><a class="enlarge" data-set="nymphs" data-credit="Foto Luca A. d’Agostino / Phocus Agency" data-source="https://birdmenmagazine.com/2022/05/21/mittelyoung-2022-imprevisti-festival-danza/" aria-label="Vergroot · Vijf dansers en hun schaduwen in Cividale del Friuli" href="media/nymphs5.webp"><img src="media/nymphs5.webp" loading="lazy" alt="Vijf dansers en hun schaduwen in Cividale del Friuli"></a><a class="enlarge" data-set="nymphs" data-credit="Foto Luca A. d’Agostino / Phocus Agency" data-source="https://birdmenmagazine.com/2022/05/21/mittelyoung-2022-imprevisti-festival-danza/" aria-label="Vergroot · De dansers staan dicht op elkaar in paars licht" href="media/nymphs6.webp"><img src="media/nymphs6.webp" loading="lazy" alt="De dansers staan dicht op elkaar in paars licht"></a><a class="enlarge" data-set="nymphs" data-credit="Foto Luca A. d’Agostino / Phocus Agency" data-source="https://birdmenmagazine.com/2022/05/21/mittelyoung-2022-imprevisti-festival-danza/" aria-label="Vergroot · De vijf dansers hangen tegen elkaar aan tijdens Mittelyoung" href="media/nymphs8.webp"><img src="media/nymphs8.webp" loading="lazy" alt="De vijf dansers hangen tegen elkaar aan tijdens Mittelyoung"></a><a class="enlarge" data-set="nymphs" data-credit="Foto Polina Mirovskaya" data-source="https://www.niekwagenaarsnymphs.com/about" aria-label="Vergroot · Portret van een danser tussen de bomen" href="media/nymphs7.webp"><img src="media/nymphs7.webp" loading="lazy" alt="Portret van een danser tussen de bomen"></a><a class="enlarge" data-set="nymphs" data-credit="Foto Polina Mirovskaya" data-source="https://www.niekwagenaarsnymphs.com/nymphs" aria-label="Vergroot · Dubbelportret in het veld" href="media/nymphs9.webp"><img src="media/nymphs9.webp" loading="lazy" alt="Dubbelportret in het veld"></a><a class="enlarge" data-set="nymphs" data-credit="Beeld via Niek Wagenaar’s Nymphs" data-source="https://www.niekwagenaarsnymphs.com/nymphs" aria-label="Vergroot · De danser in profiel tegen de takken" href="media/nymphs10.webp"><img src="media/nymphs10.webp" loading="lazy" alt="De danser in profiel tegen de takken"></a></div>
+        <div class="nymphs-history">
+          <div class="nymphs-title">
+            <h2>Speeldata</h2>
+            <p>Muziek<br>Brant Peije Teunis</p>
+            <p>Oorspronkelijke cast<br>Filippo Gualandris, Charles Heinrich, Alice Sundara, Linde Wagemakers, Evelien Jansen</p>
+          </div>
+          <div class="itinerary">
+            <ul>
+              <li><time datetime="2022">Voorjaar 2022</time><span>Schiedam</span><div><a href="https://delftfringefestival.nl/nieuws/326/interview-met-niek-wagenaar" target="_blank" rel="noopener">Magnezy</a><br>Eerste toonmoment na de residentie</div></li>
+              <li><time datetime="2022-05-14">14.05.2022</time><span>Cividale del Friuli</span><div><a href="https://birdmenmagazine.com/2022/05/21/mittelyoung-2022-imprevisti-festival-danza/" target="_blank" rel="noopener">Mittelyoung</a><br>Chiesa di Santa Maria dei Battuti</div></li>
+              <li><div class="festival-days"><time datetime="2022-06-04">4</time>, <time datetime="2022-06-05">5</time>, <time datetime="2022-06-07">7</time>, <time datetime="2022-06-09">9</time> en <time datetime="2022-06-10">10 juni 2022</time></div><span>Delft</span><div><a href="https://cdnc.heyzine.com/files/uploaded/v2/4e6db4f2d786f9efc99740159315a6b3ca8fef3c.pdf#page=38" target="_blank" rel="noopener">Delft Fringe Festival</a><br>Nederlandse première · 12 voorstellingen</div></li>
+              <li><time datetime="2022-07-31">31.07.2022</time><span>Cividale del Friuli</span><div><a href="https://www.mittelfest.org/wp-content/uploads/2022/06/Mittelfest_Programma_2022_Web.pdf#page=44" target="_blank" rel="noopener">Mittelfest</a><br>Chiesa di Santa Maria dei Battuti</div></li>
+            </ul>
+          </div>
+          <h2><a href="https://delftfringefestival.nl/artiesten/147/Delft-Fringe-Festival-on-Tour?edition=2022" target="_blank" rel="noopener">Delft Fringe Festival on Tour</a></h2>
+          <div class="itinerary">
+            <ul>
+              <li><time datetime="2022-10-21">21.10.2022</time><span>Almere</span><div>Zaal X · Kunstlinie</div></li>
+              <li><time datetime="2022-10-29">29.10.2022</time><span>Coevorden</span><div>Theater Hofpoort @ De Fabriek</div></li>
+              <li><time datetime="2022-11-01">01.11.2022</time><span>Amsterdam</span><div>Griffioen</div></li>
+              <li><time datetime="2022-11-04">04.11.2022</time><span>Apeldoorn</span><div>Theater Orpheus</div></li>
+              <li><time datetime="2022-11-08">08.11.2022</time><span>Sittard</span><div>Toon Hermans Theater</div></li>
+              <li><time datetime="2022-11-09">09.11.2022</time><span>Leiden</span><div>Theater Ins Blau</div></li>
+              <li><time datetime="2022-11-11">11.11.2022</time><span>Utrecht</span><div>Podium Parnassos</div></li>
+              <li><time datetime="2022-11-17">17.11.2022</time><span>Groningen</span><div>USVA</div></li>
+              <li><time datetime="2022-11-30">30.11.2022</time><span>Enschede</span><div>Concordia</div></li>
+              <li><time datetime="2022-12-01">01.12.2022</time><span>Middelburg</span><div>De Spot</div></li>
+              <li><time datetime="2022-12-03">03.12.2022</time><span>Bergeijk</span><div>De Kattendans</div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>    <article id="dj" class="view world" hidden>
+      <nav class="within" aria-label="Projecten & Werken">
+        <a href="#works"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg>Projecten & Werken</a>
+        <a class="language" lang="en" hreflang="en" href="en/index.html#dj">English</a>
+        <a class="prev" href="#electronic" aria-label="ART GOD / AXID_FAC" title="ART GOD / AXID_FAC"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg></a>
+        <a href="#nymphs" aria-label="Nymphs" title="Nymphs"><svg viewBox="0 0 24 24" class="ico next" aria-hidden="true"><path d="M3 12H21M14 5L21 12L14 19"/></svg></a>
+      </nav>
+      <div class="stage">
+        <section class="broadside">
+          <h1 class="screen-only">DJ</h1>
+          <div class="imprint">
+            <div class="recording">
+              <audio preload="none" controls src="media/djny.mp3"></audio>
+              <button class="listen" aria-pressed="false" aria-label="Afspelen New York">
+                <span class="initial" aria-hidden="true">D</span>
+                <span class="piece"><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg>New York</span>
+              </button>
+              <div class="wave"><input type="range" min="0" max="100" step=".1" value="0" aria-label="Positie in New York"></div>
+              <span class="duration">0:48</span>
+              <div class="mix-note">Overgang van <cite>Lumi, potete piangere</cite> van Giovanni Legrenzi naar een eigen compositie.<small>Fragment uit een liveopname in New York.</small></div>
+            </div>
+            <figure class="woodcut"><a class="enlarge" data-set="woodcut" data-credit="Hans Holbein &amp; Hans Lützelburger · The Met, 19.57.5" data-source="https://www.metmuseum.org/art/collection/search/365184" aria-label="Vergroot · Musicerende skeletten uit de Dodendans" href="media/holbein.webp"><img src="media/holbein.webp" loading="lazy" alt="Musicerende skeletten uit de Dodendans"></a></figure>
+            <div class="recording">
+              <audio preload="none" controls src="media/djparis.mp3"></audio>
+              <button class="listen" aria-pressed="false" aria-label="Afspelen Parijs">
+                <span class="initial" aria-hidden="true">J</span>
+                <span class="piece"><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg>Parijs</span>
+              </button>
+              <div class="wave"><input type="range" min="0" max="100" step=".1" value="0" aria-label="Positie in Parijs"></div>
+              <span class="duration">0:48</span>
+              <div class="mix-note">Overgang van een eigen compositie naar <cite>Air du juif errant</cite> van Étienne Moulinié.<small>Fragment uit een liveopname in Parijs.</small></div>
+            </div>
+          </div>
+          <p>Als dj draai ik vooral vergeten klassieke muziek.</p>
+        </section>
+        <section class="repertory">
+          <h2>Een paar vergeten en anonieme componisten die ik draai.</h2>
+          <ol class="picks">
+              <li><div class="attribution">Anoniem</div><h3>Dindirín, dindirín</h3>
+                <div class="versions"><div class="recording">
+                  <audio controls preload="none" src="media/nyclas-14.mp3"></audio>
+                  <button class="listen" aria-label="Afspelen Dindirín, dindirín · Gothic Voices · Christopher Page" aria-pressed="false"><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg></button>
+                  <span class="piece"><a href="https://open.spotify.com/track/71KBI6ME3TntzkFB19xCss" target="_blank" rel="noopener" aria-label="Dindirín, dindirín · Gothic Voices · Christopher Page · Spotify">Gothic Voices · Christopher Page&nbsp;<svg viewBox="0 0 24 24" class="ico out" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a></span>
+                  <span class="duration screen-only">0:16</span>
+                  <div class="wave"><input type="range" min="0" max="100" step=".1" value="0" aria-label="Positie in Dindirín, dindirín · Gothic Voices · Christopher Page"></div>
+                </div></div>
+              </li>
+              <li><div class="attribution">Anoniem</div><h3>My Lady Carey’s Dompe</h3>
+                <div class="versions"><div class="recording">
+                  <audio controls preload="none" src="media/nyclas-38.mp3"></audio>
+                  <button class="listen" aria-label="Afspelen My Lady Carey’s Dompe · Circa 1500" aria-pressed="false"><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg></button>
+                  <span class="piece"><a href="https://open.spotify.com/track/36RaxojUPYE8E4C0ysSKs7" target="_blank" rel="noopener" aria-label="My Lady Carey’s Dompe · Circa 1500 · Spotify">Circa 1500&nbsp;<svg viewBox="0 0 24 24" class="ico out" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a></span>
+                  <span class="duration screen-only">0:16</span>
+                  <div class="wave"><input type="range" min="0" max="100" step=".1" value="0" aria-label="Positie in My Lady Carey’s Dompe · Circa 1500"></div>
+                </div><div class="recording">
+                  <audio controls preload="none" src="media/nyclas-39.mp3"></audio>
+                  <button class="listen" aria-label="Afspelen My Lady Carey’s Dompe · Francesco Cera" aria-pressed="false"><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg></button>
+                  <span class="piece"><a href="https://open.spotify.com/track/6rHGzeZZ42MGGj2BvkLaSU" target="_blank" rel="noopener" aria-label="My Lady Carey’s Dompe · Francesco Cera · Spotify">Francesco Cera&nbsp;<svg viewBox="0 0 24 24" class="ico out" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a></span>
+                  <span class="duration screen-only">0:16</span>
+                  <div class="wave"><input type="range" min="0" max="100" step=".1" value="0" aria-label="Positie in My Lady Carey’s Dompe · Francesco Cera"></div>
+                </div></div>
+              </li>
+              <li><div class="attribution">Antoine de Févin</div><h3>Sancta Trinitas</h3>
+                <div class="versions"><div class="recording">
+                  <audio controls preload="none" src="media/nyclas-51.mp3"></audio>
+                  <button class="listen" aria-label="Afspelen Sancta Trinitas · Terence Charlston" aria-pressed="false"><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg></button>
+                  <span class="piece"><a href="https://open.spotify.com/track/770ULoyXWTrQ5aA7LyeIrS" target="_blank" rel="noopener" aria-label="Sancta Trinitas · Terence Charlston · Spotify">Terence Charlston&nbsp;<svg viewBox="0 0 24 24" class="ico out" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a></span>
+                  <span class="duration screen-only">0:16</span>
+                  <div class="wave"><input type="range" min="0" max="100" step=".1" value="0" aria-label="Positie in Sancta Trinitas · Terence Charlston"></div>
+                </div></div>
+              </li>
+              <li><div class="attribution">Anoniem</div><h3>Nos esprits libres et contents</h3>
+                <div class="versions"><div class="recording">
+                  <audio controls preload="none" src="media/nyclas-88.mp3"></audio>
+                  <button class="listen" aria-label="Afspelen Nos esprits libres et contents · Le Poème Harmonique · Vincent Dumestre" aria-pressed="false"><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg></button>
+                  <span class="piece"><a href="https://open.spotify.com/track/2hDitdepUnxPd7hatApinh" target="_blank" rel="noopener" aria-label="Nos esprits libres et contents · Le Poème Harmonique · Vincent Dumestre · Spotify">Le Poème Harmonique · Vincent Dumestre&nbsp;<svg viewBox="0 0 24 24" class="ico out" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a></span>
+                  <span class="duration screen-only">0:16</span>
+                  <div class="wave"><input type="range" min="0" max="100" step=".1" value="0" aria-label="Positie in Nos esprits libres et contents · Le Poème Harmonique · Vincent Dumestre"></div>
+                </div></div>
+              </li>
+              <li><div class="attribution">Luis de Briceño</div><h3>Danza de la Hacha</h3>
+                <div class="versions"><div class="recording">
+                  <audio controls preload="none" src="media/nyclas-92.mp3"></audio>
+                  <button class="listen" aria-label="Afspelen Danza de la Hacha · Le Poème Harmonique · Vincent Dumestre" aria-pressed="false"><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg><svg viewBox="0 0 24 24" class="ico stop" aria-hidden="true"><path d="M7 3V21M17 3V21"/></svg></button>
+                  <span class="piece"><a href="https://open.spotify.com/track/4FnXIxqeop7K5YBTHrbCbC" target="_blank" rel="noopener" aria-label="Danza de la Hacha · Le Poème Harmonique · Vincent Dumestre · Spotify">Le Poème Harmonique · Vincent Dumestre&nbsp;<svg viewBox="0 0 24 24" class="ico out" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a></span>
+                  <span class="duration screen-only">0:16</span>
+                  <div class="wave"><input type="range" min="0" max="100" step=".1" value="0" aria-label="Positie in Danza de la Hacha · Le Poème Harmonique · Vincent Dumestre"></div>
+                </div></div>
+              </li>
+          </ol>
+        </section>
+        <section class="dj-dates">
+          <h2 class="screen-only">Optredens</h2>
+          <ol class="gigs">
+            <li class="london"><h3>Londen</h3><time datetime="2026-11-28">28.11.2026</time><div>Privédiner voor Thanksgiving</div></li>
+            <li class="paris"><a class="enlarge" data-set="paris" data-credit="Lara Verheijden · Paris Calendar 2027" aria-label="Vergroot · Affiche voor de lancering van Lara Verheijdens Paris Calendar 2027" href="media/dj.jpg"><img src="media/dj.jpg" loading="lazy" alt="Affiche voor de lancering van Lara Verheijdens Paris Calendar 2027"></a><h3>Parijs</h3><time datetime="2026-11-25">25.11.2026</time><div>BookBar, Hôtel Grand Amour<br>Lancering van Lara Verheijdens <a href="https://www.laraverheijden.com/collections/2027"><cite>Paris Calendar 2027</cite></a><br><a href="https://soundcloud.com/brant-teunis/lara-verheijden-paris-calendar">Beluister de set op SoundCloud</a> <svg viewBox="0 0 24 24" class="ico out" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></div></li>
+            <li class="york"><figure class="tribeca"><a class="enlarge" data-set="tribeca" data-credit="New York · 03.10.2026 · 16:22" aria-label="Vergroot · De mengtafel tijdens de opbouw in Tribeca" href="media/dj-mixer.webp"><img src="media/dj-mixer.webp" loading="lazy" alt="De mengtafel tijdens de opbouw in Tribeca"></a><a class="enlarge" data-set="tribeca" data-credit="New York · 03.10.2026 · 21:32" aria-label="Vergroot · Publiek bij de filmvertoning in Tribeca, met de microfoon op de voorgrond" href="media/dj-tribeca.webp"><img src="media/dj-tribeca.webp" loading="lazy" alt="Publiek bij de filmvertoning in Tribeca, met de microfoon op de voorgrond"></a></figure><h3>New York</h3><time datetime="2026-10-03">03.10.2026</time><div>Tribeca · KIRAC<br><a href="https://kirac.com/events/fertility-and-suffering"><cite>Fertility and Suffering</cite></a><br>Vertoning van <i>The Cosmic Wound Part One</i></div></li>
+          </ol>
+        </section>
+        <div class="colophon"><a href="https://www.metmuseum.org/art/collection/search/365184" target="_blank" rel="noopener">Hans Holbein de Jonge &amp; Hans Lützelburger, <cite>Musicerende skeletten</cite>, ca. 1526. The Metropolitan Museum of Art, Rogers Fund, 1919. <svg viewBox="0 0 24 24" class="ico out" aria-hidden="true"><path d="M5 19L19 5M5 5H19V19"/></svg></a></div>
+      </div>
+    </article>    <section id="releases" class="view page" hidden>
+      <h1>Releases</h1>
+      <ul class="discs">
+        <li><a href="https://soundcloud.com/brant-teunis/axid_fac" class="art" aria-label="AXID_FAC"><img class="" src="media/axid.jpg" alt="" loading="lazy"></a><div><a href="https://soundcloud.com/brant-teunis/axid_fac">AXID_FAC</a> · SoundCloud <a href="#electronic" aria-label="Afspelen"><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg></a></div></li>
+        <li><a href="https://soundcloud.com/brant-teunis/beiaard-improvisatie-1-op" class="art" aria-label="Compositie voor carillon"><img class="" src="media/belgenmonument.jpg" alt="" loading="lazy"></a><div><a href="https://soundcloud.com/brant-teunis/beiaard-improvisatie-1-op">Compositie voor carillon</a> · Jim Startman, beiaard · SoundCloud <a href="#carillon" aria-label="Afspelen"><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg></a></div></li>
+        <li><a href="https://soundcloud.com/brant-teunis/art-god" class="art" aria-label="ART GOD"><img class="" src="media/artgod.jpg" alt="" loading="lazy"></a><div><strong>ART GOD</strong> · Single met Mick Broer, uitgebracht op <time datetime="2026-05-11">11 mei 2026</time> · <a href="https://open.spotify.com/album/43wxF49fTHVfKyfkgj3sQS" aria-label="ART GOD op Spotify">Spotify</a> · <a href="https://soundcloud.com/brant-teunis/art-god" aria-label="ART GOD op SoundCloud">SoundCloud</a> <a href="#electronic" aria-label="Afspelen"><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg></a></div></li>
+        <li><a href="https://soundcloud.com/brant-teunis/fredrich-nietzche" class="art" aria-label="Fredrich Nietzche"><img class="" src="media/fredrich.svg" alt="" loading="lazy"></a><div><a href="https://soundcloud.com/brant-teunis/fredrich-nietzche">Fredrich Nietzche</a> · SoundCloud</div></li>
+      </ul>
+      <p><a href="https://soundcloud.com/brant-teunis">Meer muziek op SoundCloud</a></p>
+    </section>
+    <section id="shows" class="view page" hidden>
+      <h1>Optredens</h1>
+      <ul class="calendar">
+        <li><time datetime="2026-11-28">28 november 2026</time><div><span>·</span> <strong>DJ-set</strong> · Privédiner voor Thanksgiving, Londen.</div></li>
+        <li><time datetime="2026-11-25">25 november 2026</time><div><span>·</span> <strong>DJ-set</strong> · BookBar, Hôtel Grand Amour, Parijs. Lancering van Lara Verheijdens <a href="https://www.laraverheijden.com/collections/2027"><cite>Paris Calendar 2027</cite></a>. <a href="https://soundcloud.com/brant-teunis/lara-verheijden-paris-calendar">Beluister de set op SoundCloud</a>.</div></li>
+        <li><time datetime="2026-11-20">20 november 2026</time><div><span>·</span> <strong>Tall Grass</strong> · <a href="https://www.instagram.com/tallgrass.band/reel/Df7HbxONE4I/">EP-releaseshow</a> voor <cite>If You’re Looking</cite>, Papaverhoek, Amsterdam-Noord.</div></li>
+        <li><time datetime="2026-10-03">3 oktober 2026</time><div><span>·</span> <strong>DJ-set</strong> · <a href="https://kirac.com/events/fertility-and-suffering"><cite>Fertility and Suffering</cite></a> van KIRAC, Tribeca, New York. Met een vertoning van <cite>The Cosmic Wound Part One</cite>.</div></li>
+        <li><time datetime="2026-05-13">13 mei 2026</time><div><span>·</span> <strong>Tall Grass</strong> · <a href="https://www.maloemelo.com/event/amsterdam-punk-night/">Amsterdam Punk Night</a> in Maloe Melo, Amsterdam. Met Common Sexuality.</div></li>
+        <li><time datetime="2026-03-14">14 maart 2026</time><div><span>·</span> <strong>Tall Grass</strong> · <a href="https://stukafest.nl/cities/amsterdam/">Stukafest</a>, Prinsengracht, Amsterdam.</div></li>
+        <li><time datetime="2026-02-12">12 februari 2026</time><div><span>·</span> <strong>Tall Grass</strong> · <a href="https://www.cinetol.nl/events/paperview-adaisy">Cinetol</a>, Amsterdam. Voorprogramma van Paper View en Adaisy.</div></li>
+        <li><time datetime="2025-07-15">15 juli 2025</time><div><span>·</span> <a href="https://www.cinetol.nl/events/jelle-hoekstra-brant-peije-teunis-listening-party">Releaseshow in Cinetol</a>, Amsterdam. Uitverkochte double bill met Jelle Hoekstra.</div></li>
+        <li><time datetime="2025-03-07">7 maart 2025</time><div><span>·</span> De Richel, Amsterdam (Tall Grass)</div></li>
+        <li><time datetime="2025-02-28">28 februari 2025</time><div><span>·</span> De Flux, Zaandam (Tall Grass)</div></li>
+        <li><time datetime="2025-02-27">27 februari 2025</time><div><span>·</span> Skek, Amsterdam (Tall Grass)</div></li>
+      </ul>
+    </section>
+    <section id="contact" class="view page" hidden>
+      <h1>Contact</h1>
+      <p>Heb je een voorstel of idee voor een samenwerking? Neem gerust contact met mij op via <a href="mailto:bp.teunis@gmail.com">bp.teunis@gmail.com</a>.</p>
+      <h2>Social</h2>
+      <ul>
+        <li><a href="https://www.instagram.com/brantpeije/">Instagram</a></li>
+        <li><a href="https://soundcloud.com/brant-teunis">SoundCloud</a></li>
+        <li><a href="https://brant.bandcamp.com/">Bandcamp</a></li>
+        <li><a href="https://open.spotify.com/artist/4Xr9vDBatnJXgbNSu0nQF0">Spotify</a></li>
+      </ul>
+      <h2>Opleiding</h2>
+      <p>HKU Muziek en Technologie <span>(2019-2024) -</span> <span>Bachelor of Music</span>, specialisatie <span>Composition for Electronic Music</span></p>
+      <footer><p>© 2025 Brant Peije Teunis</p></footer>
+    </section>
+  </main>
+  <dialog aria-label="Vergroting">
+    <button class="dismiss" aria-label="Sluiten"><svg viewBox="0 0 24 24" class="ico close" aria-hidden="true"><path d="M4 4L20 20M4 20L20 4"/></svg></button>
+    <img alt="">
+    <div><button class="previous" aria-label="Vorige"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg></button><button class="next" aria-label="Volgende"><svg viewBox="0 0 24 24" class="ico next" aria-hidden="true"><path d="M3 12H21M14 5L21 12L14 19"/></svg></button></div>
+  </dialog>
 </body>
 </html>

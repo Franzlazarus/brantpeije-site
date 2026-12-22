@@ -1,0 +1,395 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 878" width="1000" height="878" class="foundry" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.foundry { color:var(--tone,var(--text,#2a180f)); --air:var(--ground,var(--paper,#c99560)); --ring:var(--strike,#024335) }
+.foundry .metal { fill:var(--air) }
+.foundry .sound { fill:var(--ring); stroke:var(--ring); opacity:0 }
+.foundry .echo { stroke:var(--ring); stroke-width:1.9; opacity:0 }
+</style>
+<defs>
+ <path id="bell-skirt" d="M-98 157 Q-100 153 -96 151 C-68 130 -64 99 -59 66 Q-58 57 -55 54 Q-57 50 -53 49 C-47 40 -27 37 0 37 C27 37 47 40 53 49 Q57 50 55 54 Q58 57 59 66 C64 99 68 130 96 151 Q100 153 98 157 C97 182 -97 182 -98 157Z"/>
+ <path id="bell-vibration" d="M-55 54 Q-58 57 -59 66 C-64 99 -68 130 -96 151 Q-100 153 -98 157 C-97 182 97 182 98 157 Q100 153 96 151 C68 130 64 99 59 66 Q58 57 55 54"/>
+ <g id="crown" class="metal">
+  <path d="M-22 0 V22 M-12 0 V28 M12 0 V28 M22 0 V22 M-33 36 Q-34 16 -22 16 Q-9 16 -9 36 H9 Q9 16 22 16 Q34 16 33 36 M-27 36 Q-28 22 -22 22 Q-16 22 -16 36 M16 36 Q16 22 22 22 Q28 22 27 36 M-5 0 H5 V35 H-5Z"/>
+  <path d="M-38 40 V36 Q0 27 38 36 V40 M-30 20 L-17 20 M17 20 L30 20"/>
+  <path fill="currentColor" d="M-26 -5 H-18 V0 H-26Z M18 -5 H26 V0 H18Z M-6 -5 H6 V0 H-6Z"/>
+ </g>
+ <g id="turnings">
+  <path d="M-98 157 C-96 132 96 132 98 157 M-92 148 C-74 128 74 128 92 148 M-81 136 C-55 121 55 121 81 136 M-78 131 C-53 117 53 117 78 131 M-65 99 Q0 87 65 99 M-60 70 Q0 56 60 70 M-59 64 Q0 50 59 64 M-55 54 Q0 40 55 54 M-53 49 Q0 35 53 49"/>
+  <path stroke-width="1" d="M-74 124 C-44 111 44 111 74 124 M-68 111 C-29 102 29 102 68 111 M-60 73 Q0 59 60 73 M-58 58 Q0 44 58 58"/>
+ </g>
+ <g id="chasing" stroke-width="1.05">
+  <path d="M-55 78 Q0 67 55 78 M-58 91 Q0 80 58 91 M-56 81 Q0 70 56 81 M-58 88 Q0 77 58 88"/>
+  <path d="
+M-54.69 80.52l0.76 3l-0.76 3l-0.76 -3Z
+M-51.85 79.96l1.12 3l-1.12 3l-1.12 -3Z
+M-47.95 79.25l1.46 3l-1.46 3l-1.46 -3Z
+M-43.08 78.43l1.77 3l-1.77 3l-1.77 -3Z
+M-37.33 77.57l2.04 3l-2.04 3l-2.04 -3Z
+M-30.82 76.75l2.27 3l-2.27 3l-2.27 -3Z
+M-23.68 76.04l2.46 3l-2.46 3l-2.46 -3Z
+M-16.06 75.48l2.59 3l-2.59 3l-2.59 -3Z
+M-8.11 75.12l2.67 3l-2.67 3l-2.67 -3Z
+M0 75l2.7 3l-2.7 3l-2.7 -3Z
+M8.11 75.12l2.67 3l-2.67 3l-2.67 -3Z
+M16.06 75.48l2.59 3l-2.59 3l-2.59 -3Z
+M23.68 76.04l2.46 3l-2.46 3l-2.46 -3Z
+M30.82 76.75l2.27 3l-2.27 3l-2.27 -3Z
+M37.33 77.57l2.04 3l-2.04 3l-2.04 -3Z
+M43.08 78.43l1.77 3l-1.77 3l-1.77 -3Z
+M47.95 79.25l1.46 3l-1.46 3l-1.46 -3Z
+M51.85 79.96l1.12 3l-1.12 3l-1.12 -3Z
+M54.69 80.52l0.76 3l-0.76 3l-0.76 -3Z
+"/>
+  <path d="M-55 68 Q-60 116 -80 139 M-51 68 Q-55 112 -74 137 M-46 68 Q-49 113 -66 135 M-41 68 Q-43 113 -58 133 M-36 68 Q-38 113 -50 132 M55 68 Q60 116 80 139 M51 68 Q55 112 74 137"/>
+ </g>
+ <g id="bell-mouth">
+  <ellipse rx="87" ry="12.7" cy="157" fill="currentColor"/>
+  <path d="M-76 160 C-54 143 54 143 76 160" stroke="var(--air)" stroke-width="1.3"/>
+ </g>
+ <g id="clapper" fill="currentColor">
+  <path d="M-2.3 144 H2.3 L3 167 C3 170 10 171 10 178 Q10 184 4 187 L5.3 194 Q0 196 -5.3 194 L-4 187 Q-10 184 -10 178 C-10 171 -3 170 -3 167Z"/>
+  <path d="M-5 179 Q-5 175 -2 174" stroke-width="1.4" stroke="var(--air)"/>
+ </g>
+ <g id="bearing" class="metal">
+  <path d="M-7 0V-21H7V0Z"/>
+  <circle cy="-11" r="3" fill="currentColor"/>
+  <path d="M-10 -21H10 M-10 0H10 M-7 -16H7 M-7 -5H7"/>
+ </g>
+ <g id="finial" class="metal">
+  <path d="M-5 0V-29H5V0 M-7 -29H7 M-8 -7H8 M-8 0H8"/>
+  <circle r="4.3" cy="-35"/>
+ </g>
+</defs>
+<g stroke-width="1.6">
+<path d="M46 32v810 M41 32v810"/>
+<use href="#finial" x="46" y="40"/>
+<path d="M954 32v810 M959 32v810"/>
+<use href="#finial" x="954" y="40"/>
+<path class="metal" d="M24 26H976V37H24Z M24 29H976 M24 33H976"/>
+<use href="#bearing" x="46" y="42"/>
+<use href="#bearing" x="954" y="42"/>
+<path d="M65.0 13V84.14q0 11 8 12L127.14 116.28 M70.0 19v65.14l9 14 M65.0 19H127.14V26"/>
+<circle cx="65.0" cy="19" r="3.3" class="metal"/>
+<path d="M60.0 63.14h10 M60.0 67.14h10 M60.0 84.14h10"/>
+<path d="M189.29 13V87.11q0 11 8 12L251.43 119.9 M194.29 19v68.11l9 14 M189.29 19H251.43V26"/>
+<circle cx="189.29" cy="19" r="3.3" class="metal"/>
+<path d="M184.29 66.11h10 M184.29 70.11h10 M184.29 87.11h10"/>
+<path d="M313.57 13V89.95q0 11 8 12L375.71 123.35 M318.57 19v70.95l9 14 M313.57 19H375.71V26"/>
+<circle cx="313.57" cy="19" r="3.3" class="metal"/>
+<path d="M308.57 68.95h10 M308.57 72.95h10 M308.57 89.95h10"/>
+<path d="M437.86 13V92.92q0 11 8 12L500.0 126.96 M442.86 19v73.92l9 14 M437.86 19H500.0V26"/>
+<circle cx="437.86" cy="19" r="3.3" class="metal"/>
+<path d="M432.86 71.92h10 M432.86 75.92h10 M432.86 92.92h10"/>
+<path d="M686.43 13V89.95q0 11 -8 12L624.29 123.35 M681.43 19v70.95l-9 14 M686.43 19H624.29V26"/>
+<circle cx="686.43" cy="19" r="3.3" class="metal"/>
+<path d="M681.43 68.95h10 M681.43 72.95h10 M681.43 89.95h10"/>
+<path d="M810.71 13V87.11q0 11 -8 12L748.57 119.9 M805.71 19v68.11l-9 14 M810.71 19H748.57V26"/>
+<circle cx="810.71" cy="19" r="3.3" class="metal"/>
+<path d="M805.71 66.11h10 M805.71 70.11h10 M805.71 87.11h10"/>
+<path d="M935.0 13V84.14q0 11 -8 12L872.86 116.28 M930.0 19v65.14l-9 14 M935.0 19H872.86V26"/>
+<circle cx="935.0" cy="19" r="3.3" class="metal"/>
+<path d="M930.0 63.14h10 M930.0 67.14h10 M930.0 84.14h10"/>
+<path d="M46 166l-10 -13v-34 M46 180l-10 13v34"/>
+<path d="M954 166l10 -13v-34 M954 180l10 13v34"/>
+<path class="metal" d="M24 168H976V179H24Z M24 171H976 M24 175H976"/>
+<use href="#bearing" x="46" y="184"/>
+<use href="#bearing" x="954" y="184"/>
+<path d="M65.0 155V240.98000000000002q0 11 8 12L137.5 276.34 M70.0 161v79.98l9 14 M65.0 161H137.5V168"/>
+<circle cx="65.0" cy="161" r="3.3" class="metal"/>
+<path d="M60.0 219.98000000000002h10 M60.0 223.98000000000002h10 M60.0 240.98000000000002h10"/>
+<path d="M210.0 155V244.59q0 11 8 12L282.5 280.74 M215.0 161v83.59l9 14 M210.0 161H282.5V168"/>
+<circle cx="210.0" cy="161" r="3.3" class="metal"/>
+<path d="M205.0 223.59h10 M205.0 227.59h10 M205.0 244.59h10"/>
+<path d="M355.0 155V248.2q0 11 8 12L427.5 285.13 M360.0 161v87.2l9 14 M355.0 161H427.5V168"/>
+<circle cx="355.0" cy="161" r="3.3" class="metal"/>
+<path d="M350.0 227.2h10 M350.0 231.2h10 M350.0 248.2h10"/>
+<path d="M645.0 155V248.2q0 11 -8 12L572.5 285.13 M640.0 161v87.2l-9 14 M645.0 161H572.5V168"/>
+<circle cx="645.0" cy="161" r="3.3" class="metal"/>
+<path d="M640.0 227.2h10 M640.0 231.2h10 M640.0 248.2h10"/>
+<path d="M790.0 155V244.59q0 11 -8 12L717.5 280.74 M785.0 161v83.59l-9 14 M790.0 161H717.5V168"/>
+<circle cx="790.0" cy="161" r="3.3" class="metal"/>
+<path d="M785.0 223.59h10 M785.0 227.59h10 M785.0 244.59h10"/>
+<path d="M935.0 155V240.98000000000002q0 11 -8 12L862.5 276.34 M930.0 161v79.98l-9 14 M935.0 161H862.5V168"/>
+<circle cx="935.0" cy="161" r="3.3" class="metal"/>
+<path d="M930.0 219.98000000000002h10 M930.0 223.98000000000002h10 M930.0 240.98000000000002h10"/>
+<path d="M46 331l-10 -13v-34 M46 345l-10 13v34"/>
+<path d="M954 331l10 -13v-34 M954 345l10 13v34"/>
+<path class="metal" d="M24 333H976V344H24Z M24 336H976 M24 340H976"/>
+<use href="#bearing" x="46" y="349"/>
+<use href="#bearing" x="954" y="349"/>
+<path d="M65.0 320V449.19q0 11 8 12L173.75 493.94 M70.0 326v123.19l9 14 M65.0 326H173.75V333"/>
+<circle cx="65.0" cy="326" r="3.3" class="metal"/>
+<path d="M60.0 428.19h10 M60.0 432.19h10 M60.0 449.19h10"/>
+<path d="M282.5 320V454.74q0 11 8 12L391.25 500.69 M287.5 326v128.74l9 14 M282.5 326H391.25V333"/>
+<circle cx="282.5" cy="326" r="3.3" class="metal"/>
+<path d="M277.5 433.74h10 M277.5 437.74h10 M277.5 454.74h10"/>
+<path d="M717.5 320V454.74q0 11 -8 12L608.75 500.69 M712.5 326v128.74l-9 14 M717.5 326H608.75V333"/>
+<circle cx="717.5" cy="326" r="3.3" class="metal"/>
+<path d="M712.5 433.74h10 M712.5 437.74h10 M712.5 454.74h10"/>
+<path d="M935.0 320V449.19q0 11 -8 12L826.25 493.94 M930.0 326v123.19l-9 14 M935.0 326H826.25V333"/>
+<circle cx="935.0" cy="326" r="3.3" class="metal"/>
+<path d="M930.0 428.19h10 M930.0 432.19h10 M930.0 449.19h10"/>
+<path d="M46 559l-10 -13v-34 M46 573l-10 13v34"/>
+<path d="M954 559l10 -13v-34 M954 573l10 13v34"/>
+<path class="metal" d="M24 561H976V572H24Z M24 564H976 M24 568H976"/>
+<use href="#bearing" x="46" y="577"/>
+<use href="#bearing" x="954" y="577"/>
+<path d="M65.0 548V722.99q0 11 8 12L210.0 777.67 M70.0 554v168.99l9 14 M65.0 554H210.0V561"/>
+<circle cx="65.0" cy="554" r="3.3" class="metal"/>
+<path d="M60.0 701.99h10 M60.0 705.99h10 M60.0 722.99h10"/>
+<path d="M355.0 548V730.6q0 11 8 12L500.0 786.93 M360.0 554v176.6l9 14 M355.0 554H500.0V561"/>
+<circle cx="355.0" cy="554" r="3.3" class="metal"/>
+<path d="M350.0 709.6h10 M350.0 713.6h10 M350.0 730.6h10"/>
+<path d="M935.0 548V722.99q0 11 -8 12L790.0 777.67 M930.0 554v168.99l-9 14 M935.0 554H790.0V561"/>
+<circle cx="935.0" cy="554" r="3.3" class="metal"/>
+<path d="M930.0 701.99h10 M930.0 705.99h10 M930.0 722.99h10"/>
+<path class="metal" d="M25 847H61V852H25Z M939 847H975V852H939Z M35 847L42 826H46L54 847Z M965 847L958 826H954L946 847Z"/>
+</g>
+<g class="bell" data-note="19" transform="translate(127.14 37) scale(0.505)" stroke-width="4.14">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.57"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="17" transform="translate(251.43 37) scale(0.528)" stroke-width="4.01">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.49"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="15" transform="translate(375.71 37) scale(0.55)" stroke-width="3.9">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.42"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="13" transform="translate(500.0 37) scale(0.573)" stroke-width="3.8">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.36"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="14" transform="translate(624.29 37) scale(0.55)" stroke-width="3.9">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.42"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="16" transform="translate(748.57 37) scale(0.528)" stroke-width="4.01">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.49"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="18" transform="translate(872.86 37) scale(0.505)" stroke-width="4.14">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.57"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="12" transform="translate(137.5 179) scale(0.62)" stroke-width="3.6">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.23"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="10" transform="translate(282.5 179) scale(0.648)" stroke-width="3.49">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.16"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="8" transform="translate(427.5 179) scale(0.676)" stroke-width="3.39">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.1"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="7" transform="translate(572.5 179) scale(0.676)" stroke-width="3.39">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.1"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="9" transform="translate(717.5 179) scale(0.648)" stroke-width="3.49">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.16"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="11" transform="translate(862.5 179) scale(0.62)" stroke-width="3.6">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="2.23"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="6" transform="translate(173.75 344) scale(0.955)" stroke-width="2.68">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="1.66"/>
+  <use href="#chasing"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="4" transform="translate(391.25 344) scale(0.998)" stroke-width="2.6">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="1.61"/>
+  <use href="#chasing"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="3" transform="translate(608.75 344) scale(0.998)" stroke-width="2.6">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="1.61"/>
+  <use href="#chasing"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="5" transform="translate(826.25 344) scale(0.955)" stroke-width="2.68">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="1.66"/>
+  <use href="#chasing"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="2" transform="translate(210.0 572) scale(1.31)" stroke-width="2.16">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="1.34"/>
+  <use href="#chasing"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="0" transform="translate(500.0 572) scale(1.369)" stroke-width="2.1">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="1.3"/>
+  <use href="#chasing"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+<g class="bell" data-note="1" transform="translate(790.0 572) scale(1.31)" stroke-width="2.16">
+ <use href="#crown"/>
+ <use class="echo" href="#bell-vibration"/>
+ <g class="casting">
+  <use class="metal" href="#bell-skirt"/>
+  <use class="sound" href="#bell-skirt"/>
+  <use href="#bell-skirt"/>
+  <use href="#turnings" stroke-width="1.34"/>
+  <use href="#chasing"/>
+  <use href="#bell-mouth"/>
+ </g>
+ <use class="tongue" href="#clapper"/>
+</g>
+</svg>

@@ -1,447 +1,278 @@
-// First, let's make sure we have access to all needed Matter.js modules
-const { 
-    Engine, 
-    Render, 
-    World, 
-    Bodies, 
-    Runner, 
-    Body, 
-    Mouse, 
-    MouseConstraint, 
-    Composite
-} = Matter;
+'use strict';
 
-// Create engine
-const engine = Engine.create({
-    gravity: { x: 0, y: 0.5 } // Default is 1
-});
-const world = engine.world;
+const $ = s => document.querySelector(s);
+const all = s => [...document.querySelectorAll(s)];
+const root = new URL('.',document.currentScript.src);
+const doc = document.documentElement;
+const en = doc.lang === 'en';
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const dialog = $('dialog');
+const cards = all('.plate');
+const defaults = window.archief;
+const originalTitle = document.title;
+let chosen = {};
+let active;
+const inside = new URLSearchParams(location.search);
+const studio = parent !== window && inside.has('atelier');
+const originalLinks = new Map(all('a[href]').filter(a=>a.getAttribute('href').includes('.html')).map(a=>[a,a.getAttribute('href')]));
+const thumbnails = new Map(cards.map(a=>[a.dataset.project,{
+  front:a.querySelector('.primary').src, back:a.querySelector('img.secondary')?.src
+}]));
 
-const musicalSymbols = ['♩', '♪', '♫', '♬', '𝄞', '♭', '♯'];
-
-// Create renderer
-const render = Render.create({
-    element: document.body,
-    engine: engine,
-    options: {
-        width: window.innerWidth,
-        height: window.innerHeight,
-        wireframes: false,
-        background: 'transparent',
-        pixelRatio: window.devicePixelRatio
-    }
-});
-
-// Set up canvas
-render.canvas.style.position = 'fixed';
-render.canvas.style.top = '0';
-render.canvas.style.left = '0';
-render.canvas.style.zIndex = '1000';
-
-// Create runner
-const runner = Runner.create();
-
-// Create mouse and mouse constraint
-const mouse = Mouse.create(render.canvas);
-const mouseConstraint = MouseConstraint.create(engine, {
-    mouse: mouse,
-    constraint: {
-        stiffness: 0.2,
-        render: { visible: false }
-    }
-});
-World.add(world, mouseConstraint);
-render.mouse = mouse;
-
-// Create ground and walls
-const ground = Bodies.rectangle(
-    window.innerWidth / 2,
-    window.innerHeight + 5,
-    window.innerWidth,
-    10,
-    {
-        isStatic: true,
-        render: { visible: false }
-    }
-);
-
-const leftWall = Bodies.rectangle(
-    -50,
-    window.innerHeight / 2,
-    100,
-    window.innerHeight,
-    {
-        isStatic: true,
-        render: { visible: false }
-    }
-);
-
-const rightWall = Bodies.rectangle(
-    window.innerWidth + 50,
-    window.innerHeight / 2,
-    100,
-    window.innerHeight,
-    {
-        isStatic: true,
-        render: { visible: false }
-    }
-);
-
-World.add(world, [ground, leftWall, rightWall]);
-
-// Start engine and renderer
-Render.run(render);
-Runner.run(runner, engine);
-
-// Keep track of logos
-let fallingLogos = [];
-
-// ------------------- UPDATED SOUND LOGIC ------------------- //
-
-// Toggle for enabling sound
-let soundEnabled = false;
-
-let lastNoteTime = 0; // Initialize to track last played note time
-const collisionCooldown = 80; // Cooldown in milliseconds
-
-
-// Use Web Audio API for better performance
-const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-const soundAssetBase = document.currentScript.src;
-const blackKeySamples = [
-    "Sounds/Note_Cis.mp3",
-    "Sounds/Note_Dis.mp3",
-    "Sounds/Note_Fis.mp3",
-    "Sounds/Note_Gis.mp3",
-    "Sounds/Note_Ais.mp3"
-];
-
-let audioBuffers = {}; // Store preloaded sounds
-
-async function preloadAudio(samplePath) {
-    if (audioBuffers[samplePath]) return; // Already loaded
-
-    console.log(`📥 Preloading: ${samplePath}`);
-
-    try {
-        const response = await fetch(new URL(samplePath, soundAssetBase));
-        const arrayBuffer = await response.arrayBuffer();
-        audioBuffers[samplePath] = await audioContext.decodeAudioData(arrayBuffer);
-        console.log(`✅ Preloaded: ${samplePath}`);
-    } catch (error) {
-        console.error(`❌ Failed to preload ${samplePath}:`, error);
-    }
+function urlWithPrefs(path) {
+  const url = new URL(path,location.href);
+  if (studio) url.searchParams.set('atelier','1');
+  if (studio || inside.has('stijl')) url.searchParams.set('stijl',JSON.stringify(chosen));
+  return url.href;
 }
-
-// Preload both normal and "O" samples
-blackKeySamples.forEach(sample => {
-    preloadAudio(sample);
-    preloadAudio(sample.replace(".mp3", "O.mp3"));
-});
-// Play sound with optional pitch shifting
-function playSound(samplePath, octaveUp = false) {
-    if (!audioBuffers[samplePath]) {
-        console.warn(`⚠️ Audio buffer not found for ${samplePath}`);
-        return null;
+function apply(opts) {
+  chosen = {...defaults,...opts};
+  for (const k of ['vorm','letter','papier','inkt','formaat']) doc.dataset[k] = chosen[k];
+  doc.style.setProperty('--sign', Math.max(40,Math.min(126,Number(chosen.oog)))+'px');
+  document.body.classList.toggle('neutral',!chosen.kleur);
+  for (const a of cards) {
+    const key = a.dataset.project;
+    let selection = chosen.beelden?.[key];
+    // Older Atelier links can still point to one of the retired Dub drawings.
+    if (key==='dub' && typeof selection==='string' && selection.endsWith('.svg')) selection=null;
+    const custom = /^(media|images)\/[a-z\d_-]+\.(jpg|webp|svg)$/i.test(selection);
+    const primary = a.querySelector('.primary');
+    const pair = thumbnails.get(key);
+    const uri = custom ? new URL(selection,root).href : pair.front;
+    if(primary.src!==uri) primary.src=uri;
+    a.classList.toggle('custom',custom);
+    // If the alternate image becomes the cover in the Atelier, swap the pair.
+    const reverse = a.querySelector('img.secondary');
+    if(reverse){
+      const back = uri===pair.back ? pair.front : pair.back;
+      if(reverse.src!==back) reverse.src=back;
     }
-
-    const source = audioContext.createBufferSource();
-    source.buffer = audioBuffers[samplePath];
-
-    const gainNode = audioContext.createGain();
-
-    // 🔥 Adjust volume levels:
-    if (samplePath.includes("O.mp3")) {
-        gainNode.gain.value = 1.0; // Normal volume for "O" samples
-    } else {
-        gainNode.gain.value = 0.4; // Lower volume for non-"O" samples
-    }
-
-    source.connect(gainNode);
-    gainNode.connect(audioContext.destination);
-
-    if (octaveUp) source.playbackRate.value = 2.0; // One octave up for "O" samples only
-    source.start();
-
-    console.log(`🎵 Playing ${samplePath} ${octaveUp ? "one octave up" : ""} at volume ${gainNode.gain.value}`);
-
-    return source;
+  }
+  const first = cards.find(a=>a.dataset.project===chosen.eerste);
+  if(first) $('.collection').append(first,...cards.filter(a=>a!==first));
+  originalLinks.forEach((value,a)=>a.href=urlWithPrefs(value));
+  updateLanguage();
 }
-
-
-
-let nonOSamplePlaying = false; // Tracks if a non-"O" sample is playing
-let nextNonOSamplePending = false; // Ensures the next trigger plays a non-"O" sample
-
-Matter.Events.on(engine, "collisionStart", async (event) => {
-    if (!soundEnabled) return;
-
-    const now = performance.now();
-    if (now - lastNoteTime < collisionCooldown) return; // Rate limit
-    lastNoteTime = now;
-
-    for (let pair of event.pairs) {
-        const { bodyA, bodyB } = pair;
-
-        if (bodyA === ground || bodyB === ground) {
-            let samplePath;
-            let isOSample = false;
-            let octaveUp = false;
-
-            // If the last non-"O" sample finished, force the next sample to be non-"O"
-            if (nextNonOSamplePending) {
-                do {
-                    samplePath = blackKeySamples[Math.floor(Math.random() * blackKeySamples.length)];
-                } while (samplePath.includes("O.mp3")); // Ensure we pick a non-"O" sample
-                nextNonOSamplePending = false; // Reset the flag after picking a non-"O" sample
-            } else {
-                // Normal random selection (80% chance for "O" sample)
-                const randomIndex = Math.floor(Math.random() * blackKeySamples.length);
-                samplePath = blackKeySamples[randomIndex];
-
-                if (Math.random() < 0.8) {
-                    samplePath = samplePath.replace(".mp3", "O.mp3");
-                    isOSample = true;
-                    octaveUp = Math.random() < 0.2; // Only "O" samples can octave shift
-                }
-            }
-
-            console.log(`🎲 Selected sample: ${samplePath}`);
-            console.log(`⬆️ Octave Shift: ${octaveUp ? "Yes" : "No"}`);
-
-            const audio = playSound(samplePath, octaveUp);
-
-            if (!isOSample && audio) { 
-                nonOSamplePlaying = true;
-                nextNonOSamplePending = false; // Reset flag since a non-"O" sample is playing
-
-                audio.onended = () => { 
-                    setTimeout(() => {
-                        nonOSamplePlaying = false;
-                        nextNonOSamplePending = true; // Ensure next collision picks a non-"O" sample
-                        console.log(`✅ ${samplePath} finished, next non-"O" sample will play.`);
-                    }, 50); 
-                };
-            }
-
-            break; // Stop after first valid ground collision
-        }
+function updateLanguage(){
+  const link=$('.language');
+  const url=new URL(urlWithPrefs(originalLinks.get(link)));
+  url.hash=location.hash;
+  link.href=url.href;
+}
+if (studio) {
+  all('a[href^="https://"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+  addEventListener('message',e=>{
+    if (e.source!==parent || e.data?.type!=='vorm') return;
+    apply(e.data.prefs);
+    for (const a of cards) a.classList.remove('preview');
+    if(e.data.view && document.getElementById(e.data.view)){
+      if (dialog.open) dialog.close();
+      if(location.hash!=='#'+e.data.view)location.hash=e.data.view;
+      else if(e.data.view==='works')scrollTo(0,0);
+      const selected=cards.find(a=>a.dataset.project===e.data.highlight);
+      if(selected){
+        selected.classList.add('preview');
+        requestAnimationFrame(()=>selected.scrollIntoView({block:'nearest'}));
+      }
     }
+  });
+}
+try { apply(JSON.parse(inside.get('stijl'))); }
+catch { apply(defaults); }
+
+const video=$('video');
+const projection=$('#eye .projection');
+const filmLink=projection?.querySelector('.film-start');
+function closeFilm(){
+  const frame=projection?.querySelector('iframe');
+  if(!frame)return;
+  frame.remove();
+  filmLink.hidden=false;
+}
+filmLink?.addEventListener('click',event=>{
+  if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
+  // YouTube requires an HTTP referrer. A file preview links straight to the cue.
+  if(location.protocol==='file:')return;
+  event.preventDefault();
+  silence();
+  const frame=projection.querySelector('template').content.firstElementChild.cloneNode(true);
+  filmLink.hidden=true;
+  projection.append(frame);
+  frame.focus({preventScroll:true});
+});
+const clocks = new WeakMap();
+function silence(except) {
+  closeFilm();
+  for(const item of all('audio,video')) if(item!==except) item.pause();
+}
+function route(){
+  const id = location.hash.slice(1);
+  updateLanguage();
+  if($('.home')){
+    const next = all('.view').find(v=>v.id===id) || $('#works');
+    if(next===active) return;
+    if(dialog.open) dialog.close();
+    silence();
+    for (const view of all(".view")) view.hidden=view!==next;
+    active=next;
+
+    const heading=next.querySelector('h1');
+    document.title=heading ? heading.textContent+' — '+originalTitle : originalTitle;
+    for(const a of all('.directory nav a')){
+      if(a.hash==='#'+next.id) a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    }
+    const ordered=all('.plate').map(a=>a.dataset.project);
+    if(next.classList.contains('world')){
+      const i=ordered.indexOf(next.id);
+      for(const [a,step] of [[next.querySelector('.prev'),-1],[next.querySelector('.within a:last-child'),1]]){
+        const id=ordered[(i+step+ordered.length)%ordered.length];
+        a.href='#'+id;
+        a.title=document.querySelector('[data-project="'+id+'"] .legend span').textContent;
+        a.setAttribute('aria-label',a.title);
+      }
+    }
+    if(next.id==='choir' && !motion.matches){
+      video.muted=true;
+      video.play().catch(()=>{});
+    }
+    if (next.id==='works') scrollTo(0,Number(history.state?.y||0));
+    else scrollTo(0,0);
+    if(heading){
+      heading.tabIndex=-1;
+      heading.focus({preventScroll:true});
+    }
+  }
+  if(studio) parent.postMessage({type:'page',id:active?.id||location.hash.slice(1),file:(en?'en/':'')+location.pathname.split('/').pop()},'*');
+}
+all('.world h1').forEach(title=>{
+  const parts=title.textContent.match(/^(.*?)(\s(?:- |· ).*|\s\(\d{4}.*\))$/);
+  if(!parts)return;
+  title.textContent=parts[1];
+  const meta=document.createElement('span');
+  meta.className='meta';
+  meta.textContent=parts[2];
+  title.append(meta);
+});
+for(const p of all('.description,.meta')) p.innerHTML=p.innerHTML.replace(/^(\s*[-·] )/,'<span class="dash">$1</span>');
+for (const a of cards) a.addEventListener('click',()=>history.replaceState({y:scrollY},'',location.href));
+addEventListener('hashchange',route);
+addEventListener('pagehide',()=>silence());
+route();
+
+function time(sec){
+  return Math.floor(sec/60)+':'+String(Math.floor(sec%60)).padStart(2,'0');
+}
+function seekTo(song,percent,update){
+  if(song.duration){
+    song.currentTime=song.duration*percent/100;
+    update();
+    return;
+  }
+  // Keep the last pointer position if a recording hasn't loaded its duration yet.
+  const pending=clocks.has(song);
+  clocks.set(song,percent);
+  if(pending)return;
+  song.addEventListener('loadedmetadata',()=>{
+    const position=clocks.get(song);
+    clocks.delete(song);
+    if(song.duration)seekTo(song,position,update);
+  },{once:true});
+  song.load();
+}
+for (const block of all('.recording')) {
+  const song=block.querySelector('audio');
+  const button=block.querySelector('button');
+  const wave=block.querySelector('.wave');
+  const slider=block.querySelector('input');
+  const timer=block.querySelector('.duration');
+  const elapsed=block.querySelector('.elapsed');
+  const title=block.querySelector('.piece').textContent;
+  const sequence=block.closest('#nymphs')?.querySelector('.sequence');
+  const setPlaying=on=>{
+    button.setAttribute('aria-pressed',String(on));
+    button.setAttribute('aria-label',(on?(en?'Pause ':'Pauzeer '):(en?'Play ':'Speel '))+title);
+    sequence?.classList.toggle('playing',on && !motion.matches);
+  };
+  function update(){
+    if(!song.duration)return;
+    const now=song.currentTime/song.duration;
+    if(elapsed)elapsed.textContent=time(song.currentTime);
+    timer.textContent=time(elapsed ? Math.round(song.duration) : now && !song.ended ? song.currentTime : song.duration);
+    slider.value=now*100;
+    slider.setAttribute('aria-valuetext',time(song.currentTime)+' / '+time(song.duration));
+    wave.style.setProperty('--played',(now*100)+'%');
+    if(sequence) [...sequence.children].forEach((a,i)=>a.classList.toggle('now',i===Math.floor(now*9)));
+  }
+  button.addEventListener('click',async ()=>{
+    if(!song.paused)return song.pause();
+    silence(song);
+    // A seek to 100% while paused can leave ended false until the next play.
+    if(song.duration && song.currentTime>=song.duration-.001)song.currentTime=0;
+    try { await song.play(); } catch { if(song.paused)setPlaying(false); }
+  });
+  song.addEventListener('playing',()=>setPlaying(true));
+  song.addEventListener('pause',()=>setPlaying(false));
+  song.addEventListener('ended',()=>setPlaying(false));
+  if(!slider)continue; // The electronic tracks share the circular control in records.js.
+  song.addEventListener('timeupdate',update);
+  slider.addEventListener('input',()=>seekTo(song,slider.valueAsNumber,update));
+}
+video?.addEventListener('play',()=>silence(video));
+video?.addEventListener('click',e=>{
+  if(e.offsetY>video.clientHeight-58 || !video.muted)return;
+  e.preventDefault();
+  video.muted=false;
+  video.play().catch(()=>{});
 });
 
-
-
-
-// ------------------------------------------------------------ //
-
-
-// Initialize when document is loaded
-window.onload = function() {
-    let homeLogo = document.getElementById("home-logo");
-    
-    if (homeLogo) {
-        // Prevent default link behavior
-        homeLogo.parentElement.addEventListener("click", function(event) {
-            event.preventDefault();
-        });
-
-        // Double click to create logos + music notes + vibration
-        homeLogo.addEventListener("dblclick", function(event) {
-            event.preventDefault();
-            startMusicNoteAnimation();
-            triggerVibration();
-            startFallingLogos();
-        });
-
-        // Random vibration effect
-        setInterval(() => {
-            if (Math.random() < 0.2) {
-                triggerVibration();
-            }
-        }, 5000);
-    }
-
-    setupShockwaveButton();
-    setupSoundSwitch(); // Make sure your HTML has <input id="soundSwitch">
-};
-
-function triggerVibration() {
-    let homeLogo = document.getElementById("home-logo");
-    if (!homeLogo) return;
-    homeLogo.classList.add("vibrating");
-    setTimeout(() => {
-        homeLogo.classList.remove("vibrating");
-    }, 500);
+// Photographs and score facsimiles stay in their own series.
+let series=[], frame=0;
+const photoSource=document.createElement('a');
+photoSource.className='photo-source';
+photoSource.target='_blank';
+photoSource.rel='noopener';
+photoSource.hidden=true;
+dialog.append(photoSource);
+function stepBy(n){
+  frame=(frame+series.length+n)%series.length;
+  const full=dialog.querySelector('img');
+  const target=series[frame];
+  full.src=target.href;
+  full.alt=target.querySelector('img')?.alt ?? target.textContent.trim();
+  photoSource.hidden=!target.dataset.credit;
+  photoSource.textContent=target.dataset.credit||'';
+  if(target.dataset.source)photoSource.href=target.dataset.source;
+  else photoSource.removeAttribute('href');
+  if(target.dataset.set==='after'){
+    dialog.dataset.work='after';
+    dialog.append($('#after .trace'));
+  }
+  dialog.querySelector('div').hidden=series.length<2;
 }
-
-function startFallingLogos() {
-    for (let i = 0; i < 10; i++) {
-        setTimeout(() => {
-            const logoSize = 50;
-            const tinyLogo = Bodies.rectangle(
-                Math.random() * (window.innerWidth - logoSize),
-                -100,
-                logoSize,
-                logoSize,
-                {
-                    restitution: 0.7,
-                    friction: 0.1,
-                    density: 0.001,
-                    frictionAir: 0.001,
-                    chamfer: { radius: 5 },
-                    render: {
-                        sprite: {
-                            texture: "images/BPLogo_transparant.png",
-                            xScale: 0.5,
-                            yScale: 0.5
-                        }
-                    }
-                }
-            );
-
-            // Random initial velocity and spin
-            Body.setVelocity(tinyLogo, {
-                x: (Math.random() - 0.5) * 3,
-                y: Math.random() * 2
-            });
-            Body.setAngularVelocity(tinyLogo, (Math.random() - 0.5) * 0.2);
-
-            World.add(world, tinyLogo);
-            fallingLogos.push(tinyLogo);
-
-            // Remove after 20 seconds
-            setTimeout(() => {
-                if (world.bodies.includes(tinyLogo)) {
-                    World.remove(world, tinyLogo);
-                    fallingLogos = fallingLogos.filter(l => l !== tinyLogo);
-                }
-            }, 20000);
-        }, i * 100);
-    }
-}
-
-function startMusicNoteAnimation() {
-    for (let i = 0; i < 20; i++) {
-        setTimeout(() => {
-            const note = document.createElement("div");
-            note.classList.add("music-note");
-            
-            // Random symbol
-            note.innerHTML = musicalSymbols[Math.floor(Math.random() * musicalSymbols.length)];
-            
-            // Random horizontal position
-            note.style.left = Math.random() * 100 + "vw";
-            
-            // Random size between 20px and 32px
-            note.style.fontSize = (Math.random() * 12 + 20) + "px";
-            
-            // Random animation duration
-            const duration = (Math.random() * 3 + 2);
-            note.style.animationDuration = duration + "s";
-            
-            // Random rotation
-            const startRotation = Math.random() * 360;
-            const direction = Math.random() < 0.5 ? -1 : 1;
-            note.style.animationDirection = direction > 0 ? 'normal' : 'reverse';
-            note.style.transform = `rotate(${startRotation}deg)`;
-            
-            document.body.appendChild(note);
-            setTimeout(() => note.remove(), duration * 1000);
-        }, i * 50);
-    }
-}
-
-// Handle window resize
-window.addEventListener('resize', function() {
-    render.canvas.width = window.innerWidth;
-    render.canvas.height = window.innerHeight;
-    
-    Body.setPosition(ground, {
-        x: window.innerWidth / 2,
-        y: window.innerHeight + 5
-    });
-    Body.setPosition(rightWall, {
-        x: window.innerWidth + 50,
-        y: window.innerHeight / 2
-    });
-    
-    render.bounds.max.x = window.innerWidth;
-    render.bounds.max.y = window.innerHeight;
+all('.enlarge').forEach(a=>a.addEventListener('click',e=>{
+  if (e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+  e.preventDefault();
+  series=all('.enlarge').filter(x=>x.dataset.set===a.dataset.set);
+  frame=series.indexOf(a);
+  stepBy(0);
+  dialog.showModal();
+}));
+dialog.addEventListener('close',()=>{
+  if(dialog.dataset.work==='after'){
+    $('#after .print').append(dialog.querySelector('.trace'));
+    delete dialog.dataset.work;
+  }
 });
-
-function toggleMute() {
-    let video = document.getElementById("myVideo");
-    if (video) {
-        console.log("🎬 Video clicked!");
-        if (video.muted) {
-            video.muted = false;
-            video.volume = 1.0;
-            video.play();
-            console.log("🔊 Unmuted and playing!");
-        } else {
-            video.muted = true;
-            console.log("🔇 Muted again.");
-        }
-    } else {
-        console.error("❌ Video element not found!");
-    }
-}
-
-// ------------------ SHOCKWAVE BUTTON ------------------ //
-function setupShockwaveButton() {
-    const shockwaveBtn = document.getElementById("shockwaveBtn");
-    if (!shockwaveBtn) return; 
-    shockwaveBtn.addEventListener("click", () => {
-        createShockwave();
-    });
-}
-
-function createShockwave() {
-    const centerX = window.innerWidth / 2;
-    const centerY = window.innerHeight / 2;
-    const forceMultiplier = 0.2; 
-
-    fallingLogos.forEach(logo => {
-        const dx = logo.position.x - centerX;
-        const dy = logo.position.y - centerY;
-        const dist = Math.sqrt(dx * dx + dy * dy) || 1;
-        const nx = dx / dist;
-        const ny = dy / dist;
-
-        Body.applyForce(
-            logo,
-            logo.position,
-            { x: nx * forceMultiplier, y: ny * forceMultiplier }
-        );
-        setTimeout(() => {
-            if (world.bodies.includes(logo)) {
-                World.remove(world, logo);
-                fallingLogos = fallingLogos.filter(l => l !== logo);
-            }
-        }, 2000);
-    });
-}
-
-// 🎛 **Sound Toggle Switch**
-function setupSoundSwitch() {
-    const soundSwitch = document.getElementById("soundSwitch");
-
-    if (!soundSwitch) {
-        console.warn("⚠️ No soundSwitch element found!");
-        return;
-    }
-
-    soundSwitch.addEventListener("click", () => {
-        soundEnabled = !soundEnabled; // Toggle state
-        soundSwitch.classList.toggle("on", soundEnabled); // Apply styling
-        console.log(`🔊 Sound ${soundEnabled ? "ENABLED" : "DISABLED"}`);
-
-        // Unlock AudioContext if it's suspended
-        if (audioContext.state === "suspended") {
-            audioContext.resume().then(() => {
-                console.log("🎵 AudioContext resumed");
-            });
-        }
-    });
-}
-
+dialog.addEventListener('click',e=>{
+  if(e.target.closest('.photo-source'))return;
+  if(e.target.closest('.previous'))stepBy(-1);
+  else if(e.target.closest('.next'))stepBy(1);
+  else dialog.close();
+});
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  if(e.key==='Escape' && !dialog.open && !document.fullscreenElement && active?.classList.contains('world'))location.hash='works';
+  if(dialog.open && e.key==='ArrowRight')stepBy(1);
+  if(dialog.open && e.key==='ArrowLeft')stepBy(-1);
+});

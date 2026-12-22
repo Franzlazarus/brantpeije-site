@@ -1,42 +1,101 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scores and PDFs - Brant Peije Teunis</title>
-    <link rel="stylesheet" href="../style.css">
-    <link rel="alternate" hreflang="nl" href="../scores.html">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sheet Music - Brant Peije Teunis</title>
+  <link rel="icon" href="../favicon_io/favicon.ico">
+  <link rel="apple-touch-icon" href="../favicon_io/apple-touch-icon.png">
+  <link rel="alternate" hreflang="nl" href="../scores.html">
+  <link rel="stylesheet" href="../style.css?v=blad1">
+  <script src="../keuzes.js"></script>
+
+  <script defer src="../script.js"></script>
+  <noscript><style>.view[hidden]:target{display:block!important}body:has(.view[hidden]:target) #works,.listen,.wave,.duration{display:none!important}.recording audio{display:block;max-width:100%}.recording{display:block}</style></noscript>
 </head>
-<body>
-    <div class="language-switcher">
-        <a href="../scores.html" lang="nl" hreflang="nl">Nederlands</a>
+<body class="book">
+  <header class="directory">
+    <div class="identity">
+      <a class="eye" href="index.html#works" aria-label="Index"><img class="" src="../images/BPLogo_transparant.png" alt="Brant Peije Teunis"></a>
+      <a class="name" href="index.html#works">Brant Peije Teunis</a>
+      <p>Composer, performer and DJ<span class="divider"> | </span><span class="location">Amsterdam</span></p>
     </div>
-    <a href="./">
-        <img id="home-logo" src="../images/BPLogo_transparant.png" alt="Brant Peije Teunis logo">
-    </a>
-    <header>
-        <h1>Scores and PDFs</h1>
-        <nav>
-            <ul>
-                <li><a href="./">Home</a></li>
+    <nav aria-label="Navigation">
+      <a href="index.html#works">Projects & Works</a>
+      <a href="index.html#releases">Releases</a>
+      <a href="index.html#shows">Shows</a>
+      <a href="scores.html" aria-current="page">Sheet Music</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <a class="language" lang="nl" hreflang="nl" href="../scores.html">Nederlands</a>
+  </header>
+  <main>
+    <section class="page reading">
+      <a href="index.html#works" class="return"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg>Home</a>
+      <h1>Sheet Music</h1>
+      <p>The scores are protected by copyright. If you’d like to perform or use my music, <a href="mailto:bp.teunis@gmail.com">get in touch</a>.</p>
+      <article id="koor" class="paper">
+        <div class="visual"><a class="enlarge " data-set="docs" aria-label="Enlarge Music for Choir, Organ and Saxophone" href="../images/koor_orgel_sax.webp"><img class="" src="../images/koor_orgel_sax.webp" alt="Music for Choir, Organ and Saxophone" loading="lazy"></a></div>
+        <div>
+          <h2>Music for Choir, Organ and Saxophone</h2>
+          <p>Performed in 2024 at the Nicolaïkerk in Utrecht.</p>
+        <a href="../Scores/BP_Teunis_Muziek_voor_koor_orgel_sax.pdf" download>Download PDF</a>
+          <p><a href="index.html#choir"><svg viewBox="0 0 24 24" class="ico play" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg> Music for Choir, Organ and Saxophone</a></p>
+        </div>
+      </article>
+      <article id="fanfare" class="paper">
+        <div class="visual"><a class="enlarge " data-set="docs" aria-label="Enlarge Music for Wind Band" href="../images/Fanfare.webp"><img class="" src="../images/Fanfare.webp" alt="Music for Wind Band" loading="lazy"></a></div>
+        <div>
+          <h2>Music for Wind Band</h2>
+          <p>Performed in 2024 at Neude Library in Utrecht.</p>
+        <a href="../Scores/BP_Teunis_Muziek_voor_Fanfare.pdf" download>Download PDF</a>
+
+        </div>
+      </article>
+      <article id="schenker" class="paper">
+        <div class="visual"><a class="enlarge " data-set="docs" aria-label="Enlarge Schenkerian Analysis as a Compositional Tool" href="../images/Schenker_Prolongatie.png"><img class="" src="../images/Schenker_Prolongatie.png" alt="Schenkerian Analysis as a Compositional Tool" loading="lazy"></a></div>
+        <div>
+          <h2>Schenkerian Analysis as a Compositional Tool</h2>
+          <p>This paper explores how composers can use Schenkerian analysis to understand a piece’s structure and shape its musical tension. Originally developed as a method of analysis, it offers a way to understand how the layers of a composition relate to one another.</p>
+        <p>Reduction and abstraction reveal underlying musical structures. The paper examines the technique as a method of analysis and applies it to the process of composing.</p>
+        <p>Practical examples and my own compositions show how Schenkerian principles can inform contemporary work, connecting what we hear on the surface to the deeper organisation of the music.</p>
+        <p>For a fuller discussion and practical applications, read the paper.
+                <a href="../Scores/BP_Teunis_Schenkeriaanse_Analye.pdf" download>Download the paper</a>.
+            </p>
+
+        </div>
+      </article>
+      <article id="documentair" class="paper">
+        <div class="visual"><a class="enlarge " data-set="docs" aria-label="Enlarge Documentary Composition" href="../images/Iteratie_1.jpg"><img class="" src="../images/Iteratie_1.jpg" alt="Documentary Composition" loading="lazy"></a></div>
+        <div>
+          <h2>Documentary Composition</h2>
+          <p>This diagram shows how musicians make a piece together in successive rounds. Two recordings, labelled “Recording A” and “Recording B”, provide the tracks or motifs that make up the foundation, “Foundation A + B”.</p>
+        <p>In each round, the musicians respond to and build on what has already been recorded.</p>
+        <p><strong>First round:</strong> The musicians respond to the initial tracks, creating “Recording A1” and “Recording B1”. Both build on the original material.</p>
+        <p><strong>Subsequent rounds:</strong></p>
+        <ul>
+                <li>“Recording A1” becomes the starting point for the next round, which produces “Recording A2”.</li>
+                <li>In the same way, the next round takes “Recording B1” to “Recording B2”.</li>
             </ul>
-        </nav>
-    </header>
-    <main>
-        <p>The scores are protected by copyright. If you’d like to perform or use my music, <a href="mailto:bp.teunis@gmail.com">get in touch</a>.</p>
-        <section>
-            <h2>Music for Choir, Organ and Saxophone</h2>
-            <p>Performed in 2024 at the Nicolaïkerk in Utrecht.</p>
-            <a href="../Scores/BP_Teunis_Muziek_voor_koor_orgel_sax.pdf" download>Download PDF</a>
-        </section>
-        <section>
-            <h2>Music for Wind Band</h2>
-            <p>Performed in 2024 at Neude Library in Utrecht.</p>
-            <a href="../Scores/BP_Teunis_Muziek_voor_Fanfare.pdf" download>Download PDF</a>
-        </section>
-    </main>
-    <footer>
-        <p>&copy; 2025 Brant Peije Teunis</p>
+        <p>Each round gives the musicians a chance to listen, interpret and respond by playing over the foundation or improvising on existing layers.</p>
+        <p>The musicians can repeat the process as often as they like, adding new layers to the piece with each round. The diagram shows how the recordings feed back into the composition.</p>
+        <p>Musicians interested in making a piece through this process are welcome to take part. Each musician brings their own approach to the shared composition.</p>
+        <p>For more information or to take part, use the <a href="https://docs.google.com/forms/d/1cs7_cbtm88Kxs30VSmU5agFVGi8vsYbjHPDxGvUlcPg/edit" target="_blank">sign-up form</a>.</p>
+        <p>I wrote my graduation thesis on documentary composition.
+                <a href="../Scores/Brant_Peije_Teunis_Suportive_Narrative_Documentair_Componeren.pdf" download>Download the thesis</a>.
+            </p>
+
+        </div>
+      </article>
+      <footer>
+        <p>© 2025 Brant Peije Teunis</p>
     </footer>
+    </section>
+  </main>
+  <dialog aria-label="Full image">
+    <button class="dismiss" aria-label="Close"><svg viewBox="0 0 24 24" class="ico close" aria-hidden="true"><path d="M4 4L20 20M4 20L20 4"/></svg></button>
+    <img alt="">
+    <div><button class="previous" aria-label="Previous"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M21 12H3M10 5L3 12L10 19"/></svg></button><button class="next" aria-label="Next"><svg viewBox="0 0 24 24" class="ico next" aria-hidden="true"><path d="M3 12H21M14 5L21 12L14 19"/></svg></button></div>
+  </dialog>
 </body>
 </html>
